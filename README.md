@@ -133,6 +133,14 @@ municipal por trechos geográficos, com catálogos IBGE e de alíquotas extraíd
 das migrações Flyway (vigência 2026). O frontend traz uma aba com trechos
 editáveis, totais por tributo e cenários restauráveis.
 
+Quinto pacote: serviços de apoio NFS-e do `NfseService` Java —
+`POST /calculadora/nfse/base-calculo` (base simples com vigências 2026/2027/2033),
+`POST /calculadora/nfse/indicador-operacao/validate` (combinação NBS + cClassTrib
++ cIndOp + cTribNac) e os GETs `local-operacao`, `indicador-operacao`,
+`locais-fornecimento`, `locais-incidencia` e `situacoes-classificacoes-tributarias`
+sobre catálogo versionado extraído das migrações Flyway (replay SQLite). O
+frontend traz a aba Apoio NFS-e com cenários e consultas interativas.
+
 A apuração final dos tributos, demais tabelas fiscais, XML
 e dados abertos ainda não foram portados. Não use esta versão como
 substituta integral do Java ou para validação fiscal definitiva.

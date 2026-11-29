@@ -40,6 +40,8 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 | RTC-018 | Como usuário, quero explorar NFS-e no frontend com documentos e locação. | Aba com situações, regimes, linhas de ajuste adicionáveis/removíveis, grupo locacao, quatro cenários restauráveis, bases nuláveis, avisos e erros de negócio; cliente tipado e E2E contra backend real. |
 | RTC-019 | Como integrador, quero o rateio de CBS/IBS por trecho de pedágio do Java. | Endpoint `/calculadora/pedagio`; vetor oficial `PedagioServiceTest` (base 200, extensões 10/20/30/40, CBS 1.80 e IBS UF 0.20) e rateio por maior resto em `backend/test/pedagio.test.js`; catálogo IBGE de UF/município e `ALIQUOTA_REFERENCIA` extraídos do Flyway SQL (vigência 2026 após V0015/V0053). |
 | RTC-020 | Como usuário, quero explorar o pedágio no frontend com trechos editáveis. | Aba Pedágio com cabeçalho da operação, linhas de trecho adicionáveis/removíveis, quatro cenários restauráveis (incluindo divergência UF/município e data fora de vigência), tabela por tributo, totais e JSON; cliente tipado `calculatePedagio` e E2E contra backend real. |
+| RTC-021 | Como integrador, quero os serviços de apoio NFS-e do `NfseService` Java. | Endpoints `/calculadora/nfse/base-calculo`, `/calculadora/nfse/indicador-operacao/validate` e GETs `local-operacao`, `indicador-operacao`, `locais-fornecimento`, `locais-incidencia` e `situacoes-classificacoes-tributarias`; vetores `NfseServiceTest` (70.75, vigências 2027/2033, fallback 000001) em `backend/test/nfse-apoio.test.js`; catálogo `nfse-catalogo.js` extraído do Flyway SQL por replay SQLite embarcado. |
+| RTC-022 | Como usuário, quero explorar o apoio NFS-e no frontend. | Aba Apoio NFS-e com base simples (quatro cenários restauráveis, incluindo base negativa e PIS em 2027), validador de combinação NBS/cClassTrib/cIndOp/cTribNac e consultas de catálogo; cliente tipado e E2E contra backend real. |
 
 ## Contrato e segurança
 
@@ -93,6 +95,23 @@ CASO_GERAL) é emitido quando calculável a partir de 2027-01-01; com o catálog
 vigente restrito a 2026, essa data já rejeita por alíquota não encontrada — o
 comportamento é mantido para vigências futuras do catálogo. Não há simulação de
 alíquotas fora das tabelas Flyway.
+
+Os serviços de apoio NFS-e seguem o `NfseService`/`IndicadorOperacaoRepository`:
+a base simples deduz `descontoIncondicional`, `vCalcReeRepRes`,
+`vCalcDedRedIBSCBS`, `iss`, `pis` e `cofins` de `valorServico`, com ano mínimo
+2026, proibição de PIS/COFINS a partir de 2027 e de ISS a partir de 2033 e
+rejeição de base negativa — tudo com 422. O validador de combinação consulta o
+vínculo vigente em `CLASSIF_NBS_INDOP_LC` (NBS + cClassTrib + cIndOp na data) e
+aceita `cTribNac` opcional de 4 ou 6 dígitos, formatado como no Java
+(`0101` → `1.01`, `010101` → `1.01.01`). O local da operação devolve fornecimento
+e incidência do indicador na data (404 fora de vigência). Os indicadores são
+listados por data com `nbs` opcional; sem vínculo, aplica-se o fallback Java
+para a lista geral, e NBS inexistente retorna 404. As situações por NBS usam o
+fallback `000001` do Java quando não há vínculo. Os catálogos vivem em
+`src/data/nfse-catalogo.js`, gerado por `scripts/gerar-catalogo-flyway.mjs` com
+replay transacional das 74 migrações Flyway em SQLite embarcado — mesma fonte
+dos catálogos de localidades e alíquotas. Arrays seguem o contrato Java sem
+`nest_step`; objetos únicos o incluem.
 
 Não há cadastro, login, persistência ou rotas privadas nesta fatia. Todas as
 operações disponíveis são públicas, sem autenticação, para agente público e humanos.
@@ -245,6 +264,33 @@ A suíte Java não foi executada nem alterada.
   `calculation.simulated-data` sem valores fiscais; respostas 200, 404 e 422
   conferidas.
 
+## Evidências do quinto pacote — 2026-11-29
+
+Escopo: RTC-021 e RTC-022, preservando RTC-001 a RTC-020. Foram transcritos os
+vetores de `NfseServiceTest`/`NfseControllerTest` e as consultas do
+`IndicadorOperacaoRepository`; o catálogo foi gerado por replay transacional
+das migrações Flyway em `node:sqlite` (74 arquivos, zero falhas; NBS 1.237,
+vínculos CNIL 3.280, indicadores IOIC 66, classificações CLTR 202 e situações
+SITR 25). A suíte Java não foi executada nem alterada.
+
+- `npm --prefix backend test`: **59 testes aprovados** (antes: 45), incluindo
+  base 70.75, vigências 2027/2033, base negativa, formatação `cTribNac` 4/6
+  dígitos, local da operação, fallback de indicadores por NBS e fallback de
+  classificação 000001; um defeito real de inicialização do catálogo de
+  classificações foi detectado pelo teste e corrigido.
+- `npm --prefix frontend test`: **8 testes de cliente aprovados** (antes: 7),
+  cobrindo os seis métodos novos, serialização, erro 404 e resposta inesperada.
+- `npm run build`: TypeScript e Vite aprovados; artefatos em `backend/public/`.
+- `npm --prefix frontend run test:e2e`: **8 cenários aprovados** (antes: 7),
+  com base 70.75, erro de base negativa, combinação válida, local da operação
+  (11/domicílio do adquirente), tabela de situações e layout móvel.
+- `npm --prefix backend run test:coverage`: `nfse-apoio.js` com **99,35% de
+  linhas, 82,95% de ramos e 87,18% de funções** e `nfse-catalogo.js` com 100%;
+  o único trecho sem cobertura é a lista `describe()` de operações, inalcançável
+  via HTTP. Total do backend: ~98,9% de linhas.
+- Logs revisados: `request.failed` com `code`/`status` e nenhum valor fiscal;
+  respostas 200, 404 e 422 conferidas.
+
 ## Próximas fatias, fora desta entrega
 
 - Cálculo final de IBS/CBS/IS, reduções, diferimento e compras governamentais.
@@ -256,6 +302,7 @@ A suíte Java não foi executada nem alterada.
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-11-29 | 0.6.0 | Serviços de apoio NFS-e (base simples, validador de indicador e consultas de catálogo Flyway); aba Apoio NFS-e no frontend; RTC-021 e RTC-022 validados. |
 | 2026-11-29 | 0.5.0 | Pedágio por trechos com rateio de maior resto e catálogos Flyway (localidades IBGE e alíquota de referência 2026); aba Pedágio no frontend; RTC-019 e RTC-020 validados. |
 | 2026-11-29 | 0.4.0 | Base unificada NFS-e com Simples Nacional, documentos de ajuste e locação 99.03; erros de negócio em HTTP 200; aba NFS-e no frontend; RTC-014 a RTC-018 validados. |
 | 2026-11-27 | 0.3.0 | Base unificada NF-e/NFC-e, HALF_EVEN, avisos e novos cenários do frontend; RTC-009 a RTC-013 validados. |
