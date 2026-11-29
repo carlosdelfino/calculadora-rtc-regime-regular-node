@@ -33,10 +33,15 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 | RTC-011 | Como integrador, quero publicação idêntica à política numérica do endpoint Java. | Soma/subtração exatas e publicação HALF_EVEN uma vez em duas casas; empates pares/ímpares, resultados negativos, transporte de centavo e zero negativo testados. Os contratos do primeiro pacote não mudam. |
 | RTC-012 | Como operador, quero descobrir e rastrear a nova operação sem dados fiscais nos logs. | OpenAPI/Swagger/ReDoc com contrato flat, erros, acesso público e nest_step; logs de avisos somente com quantidade, tipo e request ID; testes de HTTP e adaptadores. |
 | RTC-013 | Como usuário, quero explorar cenários da base unificada no frontend. | Formulário contextual, três resultados, avisos, cenários restauráveis, JSON e layout móvel; cliente tipado e E2E contra backend real. |
+| RTC-014 | Como integrador, quero obter as bases RG e SN da NFS-e em uma operação. | Endpoint `/calculadora/base-calculo/base-calculo-unificada-nfse`; vetores Java comum/salão 80.00, locação 89.00 e 351.35/360.00, doc9 em salão com regime 1/2 deduz do SN; em `backend/test/nfse.test.js`. |
+| RTC-015 | Como integrador, quero os diagnósticos de negócio do Java em HTTP 200. | `erros` com código+mensagem: EXXX-REGAP (optante sem regime; não optante com regime), E1534 (ajustes ≥ vServ), LEIAUTE-XTP (199 sem descrição, doc excluído), EXXX-LOC-SN (locação vedada p/ MEI e ME/EPP), E0436 (docs com MEI) e BASE-NEGATIVA por base publicada negativa. MEI retorna bases nulas e aviso E1302; pendente gera aviso. |
+| RTC-016 | Como integrador, quero o produto percentual da locação exato até a publicação. | Copropriedade multiplica vTotOper/vDescIncondTot/somaAjustes em unidades de 10^-24 sem arredondamento intermediário; publicação HALF_EVEN única. somaAjustes não deduz da base SN. Casos de empate e fração sub-centesimal testados. |
+| RTC-017 | Como operador, quero fronteira clara entre falha estrutural e diagnóstico NFS-e. | Contexto, enums, grupos e campos inválidos rejeitam com 422/erro estruturado; tipos de ajuste desconhecidos viram aviso; OpenAPI documenta o endpoint, acesso público e `nest_step`; logs só com quantidade/tipo. |
+| RTC-018 | Como usuário, quero explorar NFS-e no frontend com documentos e locação. | Aba com situações, regimes, linhas de ajuste adicionáveis/removíveis, grupo locacao, quatro cenários restauráveis, bases nuláveis, avisos e erros de negócio; cliente tipado e E2E contra backend real. |
 
 ## Contrato e segurança
 
-As três operações POST preservam os caminhos Java em `/calculadora/base-calculo/`.
+As quatro operações POST preservam os caminhos Java em `/calculadora/base-calculo/`.
 Componentes omitidos valem zero. Os valores retornados são strings decimais;
 a validação de domínio usa HTTP 422, ao contrário do HTTP 400 nos testes Java.
 JSON malformado usa 400, método inválido 405, limite de corpo 413, media type 415.
@@ -57,6 +62,19 @@ com aviso por componente não zero. Não inferimos vigência futura nem rejeitam
 um ano fora do catálogo como se fosse uma regra fiscal do Java. A ordem dos
 avisos é determinística no Node; o serviço original itera um Set sem ordem garantida.
 O novo cálculo é público e não adiciona persistência, login ou integração externa.
+
+O endpoint NFS-e preserva o contrato flat do DTO Java: `anoFatoGerador`,
+`opSimpNac` (1–4), `situacao` (comum, salaoParceiro, locacao9903),
+`regApIBSCBSSN` (1–3), cinco componentes monetários **com sinal**,
+`documentos` de ajuste e o grupo `locacao` completo. Diagnósticos de negócio
+retornam em `erros` com HTTP 200 (distinção do Java), enquanto falhas
+estruturais de tipos, enums e grupos usam 422. MEI devolve bases nulas e
+encerra cedo; `baseSN` é nula para não optante, MEI e optante sem regime.
+Na locação, o percentual é multiplicado em unidades de 10^-24 antes das
+deduções — a mesma política do BigDecimal Java, publicada uma vez com
+HALF_EVEN. `somaAjustesLocImoveis` deduz apenas da base RG. A vigência
+aplicada segue os vetores Java: PIS/COFINS somente em 2026 e ISSQN até 2032;
+não extrapolamos regras além do que os testes cobrem.
 
 Não há cadastro, login, persistência ou rotas privadas nesta fatia. Todas as
 operações disponíveis são públicas, sem autenticação, para agente público e humanos.
@@ -154,9 +172,36 @@ e blocos de código) e os novos destinos locais foram conferidos. O build comple
 Jekyll não foi executado: o binário Bundler instalado não possui interpretador
 funcional neste ambiente. Não houve alteração de Ruby, Git ou configuração de CI.
 
+## Evidências do terceiro pacote — 2026-11-29
+
+Escopo: RTC-014 a RTC-018, preservando RTC-001 a RTC-013. Foram transcritos os
+vetores de `Teste_BaseCalculoUnificadaNfse_Controller.java` e as regras dos
+enums `SituacaoOperacaoNfse`, `OpcaoSimplesNacional`, `RegimeApuracaoIbsCbsSN` e
+`TipoAjusteNfse`; a suíte Java não foi executada nem alterada.
+
+- `npm test`: **30 testes backend e 6 testes de cliente aprovados**
+  (antes: 22 e 5). O teste inicial falhou pela ausência da Factory NFS-e e
+  depois revelou duas correções de fidelidade: `somaAjustesLocImoveis` não deduz
+  da base SN e o percentual de copropriedade exigia unidades de 10^-24 para
+  não truncar antes da publicação HALF_EVEN.
+- `npm run build`: sintaxe backend, TypeScript e Vite aprovados; artefatos em
+  `backend/public/`, sem dependências adicionais.
+- `PLAYWRIGHT_CHANNEL=chrome npm --prefix frontend run test:e2e`: **6 cenários
+  aprovados** (antes: 4), incluindo documentos editáveis, locação, MEI com
+  bases nulas, erro estrutural de locacao ausente e recuperação de estado após
+  falha de transporte induzida. Respostas fiscais vêm do backend real.
+- `npm --prefix backend run test:coverage`: `base-unificada-nfse.js` com
+  **100% de linhas e funções, 97,79% de ramos**; total do backend 99,32% de
+  linhas e 97,72% de ramos. Continuam os riscos de I/O do adaptador Node já
+  descritos.
+- Adaptadores Worker/Vercel locais reproduziram o contrato NFS-e. Não houve
+  deploy nem execução nos runtimes nativos.
+- Logs revisados: `calculation.business-errors` e `calculation.warnings`
+  registram apenas `kind`, `count` e `requestId`; respostas 200 com `erros`
+  e rejeições 422 conferidas sem valores fiscais.
+
 ## Próximas fatias, fora desta entrega
 
-- Base NFS-e com seus enums e regras condicionais (não confundir com serviço em NF-e).
 - Cálculo final de IBS/CBS/IS, reduções, diferimento e compras governamentais.
 - Repositórios/tabelas fiscais versionados, classificação e vigência.
 - Totalização, XML, pedágio e dados abertos.
@@ -166,6 +211,7 @@ funcional neste ambiente. Não houve alteração de Ruby, Git ou configuração 
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-11-29 | 0.4.0 | Base unificada NFS-e com Simples Nacional, documentos de ajuste e locação 99.03; erros de negócio em HTTP 200; aba NFS-e no frontend; RTC-014 a RTC-018 validados. |
 | 2026-11-27 | 0.3.0 | Base unificada NF-e/NFC-e, HALF_EVEN, avisos e novos cenários do frontend; RTC-009 a RTC-013 validados. |
 | 2026-11-27 | 0.2.0 | Critérios da primeira fatia Node/React e build integrado ao backend. |
 

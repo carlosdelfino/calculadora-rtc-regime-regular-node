@@ -122,7 +122,13 @@ Este endpoint preserva a política Java: admite bases negativas e publica duas c
 com HALF_EVEN. Componentes nulos valem zero. O catálogo é limitado a 2026–2033;
 fora dele os componentes são ignorados com aviso quando não zero, sem extrapolar regras.
 
-A apuração final dos tributos, tabelas fiscais, base unificada NFS-e, XML,
+Terceiro pacote: `POST /calculadora/base-calculo/base-calculo-unificada-nfse`
+calcula `baseRG` e `baseSN` para NFS-e por opção do Simples Nacional, situação
+(comum, salão parceiro, locação 99.03) e documentos de ajuste. Erros de negócio
+retornam em `erros` com HTTP 200; falhas estruturais usam 422. O frontend traz
+uma aba com documentos editáveis e cenários restauráveis.
+
+A apuração final dos tributos, tabelas fiscais, XML,
 pedágio e dados abertos ainda não foram portados. Não use esta versão como
 substituta integral do Java ou para validação fiscal definitiva.
 
