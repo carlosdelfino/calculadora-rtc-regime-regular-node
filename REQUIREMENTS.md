@@ -38,6 +38,8 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 | RTC-016 | Como integrador, quero o produto percentual da locação exato até a publicação. | Copropriedade multiplica vTotOper/vDescIncondTot/somaAjustes em unidades de 10^-24 sem arredondamento intermediário; publicação HALF_EVEN única. somaAjustes não deduz da base SN. Casos de empate e fração sub-centesimal testados. |
 | RTC-017 | Como operador, quero fronteira clara entre falha estrutural e diagnóstico NFS-e. | Contexto, enums, grupos e campos inválidos rejeitam com 422/erro estruturado; tipos de ajuste desconhecidos viram aviso; OpenAPI documenta o endpoint, acesso público e `nest_step`; logs só com quantidade/tipo. |
 | RTC-018 | Como usuário, quero explorar NFS-e no frontend com documentos e locação. | Aba com situações, regimes, linhas de ajuste adicionáveis/removíveis, grupo locacao, quatro cenários restauráveis, bases nuláveis, avisos e erros de negócio; cliente tipado e E2E contra backend real. |
+| RTC-019 | Como integrador, quero o rateio de CBS/IBS por trecho de pedágio do Java. | Endpoint `/calculadora/pedagio`; vetor oficial `PedagioServiceTest` (base 200, extensões 10/20/30/40, CBS 1.80 e IBS UF 0.20) e rateio por maior resto em `backend/test/pedagio.test.js`; catálogo IBGE de UF/município e `ALIQUOTA_REFERENCIA` extraídos do Flyway SQL (vigência 2026 após V0015/V0053). |
+| RTC-020 | Como usuário, quero explorar o pedágio no frontend com trechos editáveis. | Aba Pedágio com cabeçalho da operação, linhas de trecho adicionáveis/removíveis, quatro cenários restauráveis (incluindo divergência UF/município e data fora de vigência), tabela por tributo, totais e JSON; cliente tipado `calculatePedagio` e E2E contra backend real. |
 
 ## Contrato e segurança
 
@@ -75,6 +77,22 @@ deduções — a mesma política do BigDecimal Java, publicada uma vez com
 HALF_EVEN. `somaAjustesLocImoveis` deduz apenas da base RG. A vigência
 aplicada segue os vetores Java: PIS/COFINS somente em 2026 e ISSQN até 2032;
 não extrapolamos regras além do que os testes cobrem.
+
+O endpoint de pedágio preserva o contrato Java de `PedagioInput`/`PedagioOutput`:
+`dataHoraEmissao` com fuso, origem, `cst`, `cClassTrib`, `baseCalculo` (13v2) e
+`trechos` não vazios. A divisão interna usa unidades de 10^-36 e a publicação
+segue a política `ArredondamentoUtils`: total do tributo HALF_EVEN uma vez,
+parcela truncada no centavo e resto distribuído ao maior resto (empate pelo
+menor número de trecho). A alíquota efetiva do trecho é informativa, em quatro
+casas. Município inexistente ou fora da UF e alíquota fora de vigência usam 404;
+estrutura inválida, número duplicado e extensão total zero usam 422 — o Java
+mapeia `CampoInvalidoException` para 400 e divisão por zero para 500; o Node
+uniformiza em 422 com `code` específico. Valores são emitidos como números JSON,
+como no Java, não strings. O cabeçalho `x-warning-dados-simulados` (valor 1,
+CASO_GERAL) é emitido quando calculável a partir de 2027-01-01; com o catálogo
+vigente restrito a 2026, essa data já rejeita por alíquota não encontrada — o
+comportamento é mantido para vigências futuras do catálogo. Não há simulação de
+alíquotas fora das tabelas Flyway.
 
 Não há cadastro, login, persistência ou rotas privadas nesta fatia. Todas as
 operações disponíveis são públicas, sem autenticação, para agente público e humanos.
@@ -200,17 +218,45 @@ enums `SituacaoOperacaoNfse`, `OpcaoSimplesNacional`, `RegimeApuracaoIbsCbsSN` e
   registram apenas `kind`, `count` e `requestId`; respostas 200 com `erros`
   e rejeições 422 conferidas sem valores fiscais.
 
+## Evidências do quarto pacote — 2026-11-29
+
+Escopo: RTC-019 e RTC-020, preservando RTC-001 a RTC-018. Foram transcritos os
+vetores de `PedagioServiceTest`/`PedagioControllerTest` e a política
+`ArredondamentoUtils.ratearValorFiscal`; os catálogos `UF`, `MUNICIPIO`,
+`ALIQUOTA_REFERENCIA` e `ALIQUOTA_PADRAO` foram extraídos das migrações Flyway
+(B0001, V0003, V0015, V0053), resultando em alíquotas somente para 2026.
+A suíte Java não foi executada nem alterada.
+
+- `npm --prefix backend test`: **45 testes aprovados** (antes: 30), incluindo o
+  vetor oficial, maior resto, ordenação, duplicados, divergências UF/município,
+  entidades inexistentes, extensão total zero e vigência.
+- `npm --prefix frontend test`: **7 testes de cliente aprovados** (antes: 6).
+- `npm run build`: TypeScript e Vite aprovados; artefatos em `backend/public/`.
+- `npm --prefix frontend run test:e2e`: **7 cenários aprovados** (antes: 6),
+  com Chromium do Playwright instalado neste ambiente; inclui rateio, edição de
+  trechos, erros 404 e recuperação de transporte.
+- `npm --prefix backend run test:coverage`: `pedagio.js` com **94,95% de
+  linhas, 82,42% de ramos e 94,12% de funções**; catálogos `localidades.js` e
+  `aliquotas-padrao.js` com 100%. Ramos sem cobertura são as formas de aplicação
+  de `ALIQUOTA_PADRAO` (catálogo vazio após V0015) e a UF inexistente alcançável
+  apenas via trecho sem município validado — caminho coberto pelo erro
+  `MUNICIPIO_NAO_PERTENCE_UF`. Total do backend: 98,90% de linhas.
+- Logs revisados: `request.failed` com `code`/`status` e
+  `calculation.simulated-data` sem valores fiscais; respostas 200, 404 e 422
+  conferidas.
+
 ## Próximas fatias, fora desta entrega
 
 - Cálculo final de IBS/CBS/IS, reduções, diferimento e compras governamentais.
 - Repositórios/tabelas fiscais versionados, classificação e vigência.
-- Totalização, XML, pedágio e dados abertos.
+- Totalização, XML e dados abertos (inclusive alíquotas padrão completas).
 - Configuração e validação nativa Vercel/Cloudflare, HTTPS e proteção de tráfego.
 
 ## Changelog
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-11-29 | 0.5.0 | Pedágio por trechos com rateio de maior resto e catálogos Flyway (localidades IBGE e alíquota de referência 2026); aba Pedágio no frontend; RTC-019 e RTC-020 validados. |
 | 2026-11-29 | 0.4.0 | Base unificada NFS-e com Simples Nacional, documentos de ajuste e locação 99.03; erros de negócio em HTTP 200; aba NFS-e no frontend; RTC-014 a RTC-018 validados. |
 | 2026-11-27 | 0.3.0 | Base unificada NF-e/NFC-e, HALF_EVEN, avisos e novos cenários do frontend; RTC-009 a RTC-013 validados. |
 | 2026-11-27 | 0.2.0 | Critérios da primeira fatia Node/React e build integrado ao backend. |

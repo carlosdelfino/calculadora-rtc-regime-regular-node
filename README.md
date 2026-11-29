@@ -128,8 +128,13 @@ calcula `baseRG` e `baseSN` para NFS-e por opção do Simples Nacional, situaç�
 retornam em `erros` com HTTP 200; falhas estruturais usam 422. O frontend traz
 uma aba com documentos editáveis e cenários restauráveis.
 
-A apuração final dos tributos, tabelas fiscais, XML,
-pedágio e dados abertos ainda não foram portados. Não use esta versão como
+Quarto pacote: `POST /calculadora/pedagio` rateia CBS, IBS estadual e IBS
+municipal por trechos geográficos, com catálogos IBGE e de alíquotas extraídos
+das migrações Flyway (vigência 2026). O frontend traz uma aba com trechos
+editáveis, totais por tributo e cenários restauráveis.
+
+A apuração final dos tributos, demais tabelas fiscais, XML
+e dados abertos ainda não foram portados. Não use esta versão como
 substituta integral do Java ou para validação fiscal definitiva.
 
 A API usa contrato Fetch independente do provedor. Existem adaptadores para Node,
