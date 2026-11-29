@@ -7,7 +7,7 @@ timezone: America/Fortaleza
 permalink: /:title/
 remote_theme: zerostaticthemes/jekyll-serif-theme
 author: Carlos Delfino
-url: https://carlosdelfino.github.io
+url: https://carlosdelfino.eti.br
 baseurl: /calculadora-rtc-regime-regular-node
 
 logo:
