@@ -141,8 +141,16 @@ Quinto pacote: serviços de apoio NFS-e do `NfseService` Java —
 sobre catálogo versionado extraído das migrações Flyway (replay SQLite). O
 frontend traz a aba Apoio NFS-e com cenários e consultas interativas.
 
+Sexto pacote: dados abertos de localidades e nomenclaturas do
+`DadosAbertosService` Java — `GET /calculadora/dados-abertos/ufs`,
+`/ufs/municipios`, `/ncm`, `/ncm/vigentes`, `/nbs`, `/nbs/lista` e
+`/nbs-aplicaveis`, com hierarquia de descrições, tributação do Imposto
+Seletivo por alíquota vigente, cache público de 1h nos mesmos recursos do
+Java e catálogo versionado extraído do Flyway. O frontend traz a aba Dados
+abertos com consultas e listagens.
+
 A apuração final dos tributos, demais tabelas fiscais, XML
-e dados abertos ainda não foram portados. Não use esta versão como
+e os demais endpoints de dados abertos ainda não foram portados. Não use esta versão como
 substituta integral do Java ou para validação fiscal definitiva.
 
 A API usa contrato Fetch independente do provedor. Existem adaptadores para Node,

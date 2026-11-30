@@ -42,6 +42,8 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 | RTC-020 | Como usuário, quero explorar o pedágio no frontend com trechos editáveis. | Aba Pedágio com cabeçalho da operação, linhas de trecho adicionáveis/removíveis, quatro cenários restauráveis (incluindo divergência UF/município e data fora de vigência), tabela por tributo, totais e JSON; cliente tipado `calculatePedagio` e E2E contra backend real. |
 | RTC-021 | Como integrador, quero os serviços de apoio NFS-e do `NfseService` Java. | Endpoints `/calculadora/nfse/base-calculo`, `/calculadora/nfse/indicador-operacao/validate` e GETs `local-operacao`, `indicador-operacao`, `locais-fornecimento`, `locais-incidencia` e `situacoes-classificacoes-tributarias`; vetores `NfseServiceTest` (70.75, vigências 2027/2033, fallback 000001) em `backend/test/nfse-apoio.test.js`; catálogo `nfse-catalogo.js` extraído do Flyway SQL por replay SQLite embarcado. |
 | RTC-022 | Como usuário, quero explorar o apoio NFS-e no frontend. | Aba Apoio NFS-e com base simples (quatro cenários restauráveis, incluindo base negativa e PIS em 2027), validador de combinação NBS/cClassTrib/cIndOp/cTribNac e consultas de catálogo; cliente tipado e E2E contra backend real. |
+| RTC-023 | Como integrador, quero os dados abertos de localidades e nomenclaturas do `DadosAbertosService` Java. | GETs `/calculadora/dados-abertos/ufs`, `/ufs/municipios`, `/ncm`, `/ncm/vigentes`, `/nbs`, `/nbs/lista` e `/nbs-aplicaveis`; hierarquia NCM/NBS, tributação IS por alíquota vigente com prefixo mais longo, exceções e fallback de NBS sem vínculo reproduzidos; cache público de 1h nos mesmos recursos do Java e `x-warning-dados-simulados` para tributado a partir de 2027; catálogo `dados-abertos-catalogo.js` extraído do Flyway; testes em `backend/test/dados-abertos.test.js`. |
+| RTC-024 | Como usuário, quero explorar os dados abertos no frontend. | Aba Dados abertos com consulta NCM/NBS (hierarquia e alíquotas IS) e listagens de UFs, municípios, NCMs vigentes, NBS e NBS aplicáveis por cClassTrib; cliente tipado com sete métodos e E2E contra backend real. |
 
 ## Contrato e segurança
 
@@ -291,11 +293,45 @@ SITR 25). A suíte Java não foi executada nem alterada.
 - Logs revisados: `request.failed` com `code`/`status` e nenhum valor fiscal;
   respostas 200, 404 e 422 conferidas.
 
+## Evidências do sexto pacote — 2026-11-30
+
+Escopo: RTC-023 e RTC-024, preservando RTC-001 a RTC-022. Foram transcritas as
+consultas de localidades e nomenclaturas de `DadosAbertosService` e dos
+repositórios `NcmRepository`, `NbsRepository`, `NbsAplicavelRepository`,
+`AliquotaAdValoremProdutoRepository`, `AliquotaAdRemProdutoRepository` e
+`AliquotaAdValoremServicoRepository`; o catálogo `dados-abertos-catalogo.js`
+foi gerado pelo replay Flyway já existente (NCM 15.162, NBS 1.237,
+NBS_APLICAVEL 118, alíquotas ad valorem 46, vínculos produto 331 e ad rem 3;
+sem alíquota de serviço no banco de homologação). A suíte Java não foi
+executada nem alterada.
+
+- `npm --prefix backend test`: **66 testes aprovados** (antes: 59), incluindo
+  UFs/municípios com `Cache-Control: public, max-age=3600`, NCM 24021000
+  tributado via ad rem (21,3 VN) a partir de 2027 e não tributado em 2026,
+  warning simulado, 404 `NCM_NAO_ENCONTRADA`/`NBS_NAO_ENCONTRADA`/
+  `CLASSIFICACAO_NAO_ENCONTRADA`, NCMs vigentes só com 8 dígitos e fallback de
+  classificação sem vínculo para a lista completa de NBS.
+- `npm --prefix frontend test`: **9 testes de cliente aprovados** (antes: 8),
+  cobrindo os sete métodos novos, serialização, erro 404 e resposta
+  inesperada.
+- `npm run build`: TypeScript e Vite aprovados; artefatos em `backend/public/`.
+- `npm --prefix frontend run test:e2e`: **9 cenários aprovados** (antes: 8),
+  com NCM tributado (ad rem 21,3 VN), NBS não tributada, NBS aplicáveis por
+  cClassTrib e layout móvel.
+- `npm --prefix backend run test:coverage`: `dados-abertos.js` com **99,16% de
+  linhas, 92,86% de ramos e 91,89% de funções** e `dados-abertos-catalogo.js`
+  com 100%; `application.js` em 100% de linhas. Total do backend: ~98,9%.
+- Logs revisados: `calculation.simulated-data` apenas com `kind`/`warning`;
+  `request.failed` com `code`/`status`; nenhum valor fiscal registrado.
+
 ## Próximas fatias, fora desta entrega
 
 - Cálculo final de IBS/CBS/IS, reduções, diferimento e compras governamentais.
 - Repositórios/tabelas fiscais versionados, classificação e vigência.
-- Totalização, XML e dados abertos (inclusive alíquotas padrão completas).
+- Totalização, XML e dados abertos restantes (classificações por CST/atores,
+  fundamentações, alíquota por ente, validade DF-e, nomenclaturas por DF-e,
+  validadores NCM/NBS aplicável, grupos, atores, redutores, transferências e
+  versão da base).
 - Configuração e validação nativa Vercel/Cloudflare, HTTPS e proteção de tráfego.
 
 ## Changelog
@@ -303,6 +339,7 @@ SITR 25). A suíte Java não foi executada nem alterada.
 | Data | Versão | Descrição |
 |---|---|---|
 | 2026-11-29 | 0.6.0 | Serviços de apoio NFS-e (base simples, validador de indicador e consultas de catálogo Flyway); aba Apoio NFS-e no frontend; RTC-021 e RTC-022 validados. |
+| 2026-11-30 | 0.7.0 | Dados abertos de localidades e nomenclaturas NCM/NBS com alíquotas IS e cache público; aba Dados abertos no frontend; RTC-023 e RTC-024 validados. |
 | 2026-11-29 | 0.5.0 | Pedágio por trechos com rateio de maior resto e catálogos Flyway (localidades IBGE e alíquota de referência 2026); aba Pedágio no frontend; RTC-019 e RTC-020 validados. |
 | 2026-11-29 | 0.4.0 | Base unificada NFS-e com Simples Nacional, documentos de ajuste e locação 99.03; erros de negócio em HTTP 200; aba NFS-e no frontend; RTC-014 a RTC-018 validados. |
 | 2026-11-27 | 0.3.0 | Base unificada NF-e/NFC-e, HALF_EVEN, avisos e novos cenários do frontend; RTC-009 a RTC-013 validados. |
