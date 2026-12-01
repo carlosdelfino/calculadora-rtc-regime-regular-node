@@ -149,8 +149,15 @@ Seletivo por alíquota vigente, cache público de 1h nos mesmos recursos do
 Java e catálogo versionado extraído do Flyway. O frontend traz a aba Dados
 abertos com consultas e listagens.
 
+Sétimo pacote: situações (CST) e classificações tributárias (`cClassTrib`) dos
+dados abertos — árvore CST → classificações por DF-e, listas e detalhe CBS/IBS
+e IS, classificações por CST e validade de uma classificação para um DF-e,
+com paridade verificada por oráculo diferencial contra as queries Java. O
+frontend traz a aba Classificações com cenários de uso restauráveis.
+
 A apuração final dos tributos, demais tabelas fiscais, XML
-e os demais endpoints de dados abertos ainda não foram portados. Não use esta versão como
+e os demais endpoints de dados abertos (atores, fundamentações, alíquotas por
+ente, grupos, redutores, transferências e versão) ainda não foram portados. Não use esta versão como
 substituta integral do Java ou para validação fiscal definitiva.
 
 A API usa contrato Fetch independente do provedor. Existem adaptadores para Node,
