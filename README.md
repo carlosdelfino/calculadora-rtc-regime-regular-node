@@ -205,6 +205,7 @@ WhatsApp: +55 (85) 98520-5490
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-12-02 | 0.9.0 | Oitavo pacote: dados abertos auxiliares completam o controller Java; aba Auxiliares no frontend; RTC-028 e RTC-029 validados |
 | 2026-11-27 | 0.1.0 | Inicialização do projeto e convenções Git |
 | 2026-11-27 | 0.1.1 | Adicionada seção sobre a Reforma Tributária do Consumo com legislação de referência |
 | 2026-11-27 | 0.1.2 | Documentada origem como port Node.js do projeto Java da Receita Federal |

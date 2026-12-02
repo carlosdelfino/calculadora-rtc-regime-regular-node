@@ -22,6 +22,15 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ## [Não lançado]
 
+### Adicionado
+
+- Oitavo pacote de migração: dados abertos auxiliares completam o
+  `DadosAbertosController` Java (fundamentações legais, alíquotas por ente,
+  grupos de DF-e e de atores, nomenclatura por DF-e, validadores NBS/NCM
+  aplicável, classificações por NBS e por atores, redutores, transferências
+  CBS/IBS e versão da base); aba Auxiliares no frontend; RTC-028 e RTC-029
+  validados.
+
 ## [0.1.0] - 2026-11-27
 
 ### Adicionado

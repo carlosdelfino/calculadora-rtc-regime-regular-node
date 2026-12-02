@@ -47,6 +47,8 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 | RTC-025 | Como integrador, quero as situações (CST) e classificações tributárias (cClassTrib) do `DadosAbertosService` Java. | GETs `situacoes-tributarias/{cbs-ibs,is,imposto-seletivo}`, `classificacoes-tributarias/{cbs-ibs,imposto-seletivo}`, `.../{cbs-ibs,is}/class-trib/{c}`, `.../{cbs-ibs,imposto-seletivo}/{cst}`, `.../cbs-ibs/{siglaDfe}/{c}` e o legado `/{idSituacaoTributaria}`; vigências por query como no Java; sigla DF-e normalizada (422 se desconhecida); 404 `CLASSIFICACAO_NAO_ENCONTRADA` com a mensagem Java; cache público na árvore CST; `x-warning-dados-simulados` na lista IS a partir de 2027; paridade verificada por oráculo diferencial; testes em `backend/test/classificacoes.test.js`. |
 | RTC-026 | Como mantenedor, quero o roteamento de dados abertos extensível e documentado. | `src/http/dados-abertos-rotas.js` com rotas estáticas e paramétricas na precedência do Spring; segmentos Java não portados (`por-atores`, `nbs`, `nbs-aplicavel`, `ncm-aplicavel`) → 404; segmento mal codificado → 400 `INVALID_PATH`; 405 com `allow: GET, HEAD`; OpenAPI com parâmetros, cabeçalhos e `deprecated` no endpoint legado. |
 | RTC-027 | Como usuário, quero explorar classificações tributárias no frontend. | Aba Classificações com cenários restauráveis, detalhe de cClassTrib, validade por DF-e e listagens (árvore CST, todas, por CST) com aviso de dados simulados; cliente tipado com cinco métodos e E2E contra backend real; abas registradas declarativamente. |
+| RTC-028 | Como integrador, quero os dados abertos auxiliares restantes do `DadosAbertosController` Java. | GETs `fundamentacoes-legais`, `aliquota-{uniao,uf,municipio}`, `dfe/grupos`, `ator/grupos`, `nomenclatura/{siglaDfe}/{cClassTrib}`, `classificacoes-tributarias/{nbs,nbs-aplicavel,ncm-aplicavel,cbs-ibs/por-atores}`, `redutores-compra-governamental`, `transferencias-{cbs,ibs}` e `versao`; parâmetros obrigatórios e precedência 404/422 como no Java; tabela-verdade A/E/S dos validadores; cache público nas mesmas operações; testes em `backend/test/dados-abertos-auxiliares.test.js` e oráculo diferencial (54 casos). |
+| RTC-029 | Como usuário, quero explorar os dados abertos auxiliares no frontend. | Aba Auxiliares com cenários restauráveis, consulta parametrizada (nomenclatura, validadores, alíquota por ente, fundamentações) e catálogos (grupos DF-e/atores, por NBS, por atores, cronogramas e versão); cliente tipado com doze métodos e E2E contra backend real. |
 
 ## Contrato e segurança
 
@@ -355,20 +357,45 @@ sem diferença). A suíte Java não foi executada nem alterada.
 - Logs revisados: `calculation.simulated-data` apenas com `kind`/`warning`;
   `request.failed` com `code`/`status`; nenhum código consultado registrado.
 
+## Evidências do oitavo pacote — 2026-12-02
+
+Escopo: RTC-028 e RTC-029, preservando RTC-001 a RTC-027. Completa o
+`DadosAbertosController` Java: `src/domain/dados-abertos-auxiliares.js` +
+`consultarClassificacoesCbsIbsPorAtores` sobre os catálogos Flyway estendidos
+(14 tabelas novas em `gerar-catalogo-flyway.mjs`; os catálogos anteriores
+regenerados sem diferença). A suíte Java não foi executada nem alterada.
+
+- Oráculo diferencial (fora do repositório): queries Java no replay SQLite ×
+  serviço Node para fundamentações, alíquotas por ente, grupos DF-e/atores,
+  nomenclatura, validadores e por-atores em 6 datas: **54 casos, 0
+  divergências**. O oráculo flagrou e a implementação corrigiu: ordenação de
+  grupos por `GRDF_ID`/`GRAT_ORDEM` (não por primeira ocorrência) e obrigação
+  de `codigoUf`/`codigoMunicipio`.
+- `npm --prefix backend test`: **84 testes aprovados** (antes: 74), incluindo
+  catálogo injetável para tributo ausente, alíquota própria e versão
+  `-SNAPSHOT-`; os testes do sétimo pacote ajustados às rotas portadas.
+- `npm --prefix frontend test`: **11 testes de cliente aprovados** (antes: 10).
+- `npm run build`: TypeScript e Vite aprovados; artefatos em `backend/public/`.
+- `npm --prefix frontend run test:e2e`: **11 cenários aprovados** (antes: 10),
+  incluindo nomenclatura `EXCECAO_NCM`, validadores válido/inválido, alíquota
+  de UF, grupos DF-e, classificações por NBS e erro 404.
+- `npm --prefix backend run test:coverage`: `dados-abertos-auxiliares.js` com
+  **99,28% de linhas**, `dados-abertos-rotas.js` com 100%; total 99,26%.
+- Logs revisados: `request.failed` com `code`/`status`; nenhum valor fiscal
+  nem código consultado registrado.
+
 ## Próximas fatias, fora desta entrega
 
 - Cálculo final de IBS/CBS/IS, reduções, diferimento e compras governamentais.
 - Repositórios/tabelas fiscais versionados, classificação e vigência.
-- Totalização, XML e dados abertos restantes (classificações por atores,
-  fundamentações, alíquota por ente, nomenclaturas por DF-e, classificações por
-  NBS, validadores NCM/NBS aplicável, grupos DF-e/atores, redutores,
-  transferências e versão da base).
+- Totalização, memória de cálculo, XML, download e observabilidade.
 - Configuração e validação nativa Vercel/Cloudflare, HTTPS e proteção de tráfego.
 
 ## Changelog
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-12-02 | 0.9.0 | Dados abertos auxiliares completam o controller Java (fundamentações, alíquotas por ente, grupos DF-e/atores, nomenclatura, validadores NBS/NCM, por-atores, redutores, transferências, versão); aba Auxiliares; RTC-028 e RTC-029 validados. |
 | 2026-11-29 | 0.6.0 | Serviços de apoio NFS-e (base simples, validador de indicador e consultas de catálogo Flyway); aba Apoio NFS-e no frontend; RTC-021 e RTC-022 validados. |
 | 2026-12-01 | 0.8.0 | Situações e classificações tributárias (CST/cClassTrib, validade por DF-e) com oráculo diferencial; roteamento de dados abertos extensível; aba Classificações no frontend; RTC-025 a RTC-027 validados. |
 | 2026-11-30 | 0.7.0 | Dados abertos de localidades e nomenclaturas NCM/NBS com alíquotas IS e cache público; aba Dados abertos no frontend; RTC-023 e RTC-024 validados. |
