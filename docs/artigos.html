@@ -8,7 +8,18 @@ image: /images/illustrations/rtc-calculo.jpg
 ---
 <p>Da tramitação no Congresso à aplicação de cada tributo: uma série para entender a Reforma Tributária do Consumo e sua relação com os cálculos do regime regular.</p>
 <p>Comece pela história da reforma e siga para os guias de IBS, CBS e Imposto Seletivo. Cada artigo informa a data de revisão e apresenta links para a legislação e as fontes oficiais.</p>
-<div class="rtc-article-list">
+<div data-article-pagination>
+<div class="rtc-pagination-controls" data-pagination-controls hidden>
+  <label for="article-page-size">Artigos por página</label>
+  <select id="article-page-size" aria-controls="article-list">
+    <option value="10">10</option>
+    <option value="25">25</option>
+    <option value="50">50</option>
+    <option value="100">100</option>
+  </select>
+  <p class="rtc-pagination-summary" data-pagination-summary role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+<div class="rtc-article-list" id="article-list">
   {% assign articles = site.posts | sort: 'date' | reverse %}
   {% for article in articles %}
   <article class="rtc-article-card">
@@ -20,4 +31,11 @@ image: /images/illustrations/rtc-calculo.jpg
   </article>
   {% endfor %}
 </div>
+<nav class="rtc-pagination-controls" data-pagination-navigation aria-label="Paginação dos artigos" hidden>
+  <button type="button" data-pagination-previous aria-controls="article-list">Anterior</button>
+  <span data-pagination-page></span>
+  <button type="button" data-pagination-next aria-controls="article-list">Próxima</button>
+</nav>
+</div>
+<script src="{{ '/assets/js/article-pagination.js' | relative_url }}" defer></script>
 <p><a href="{{ '/feed.xml' | relative_url }}">Acompanhar os artigos por RSS/Atom</a></p>
