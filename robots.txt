@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/sitemap.xml
