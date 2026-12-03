@@ -9,7 +9,7 @@ image: /images/illustrations/rtc-calculo.jpg
 <p>Da tramitação no Congresso à aplicação de cada tributo: uma série para entender a Reforma Tributária do Consumo e sua relação com os cálculos do regime regular.</p>
 <p>Comece pela história da reforma e siga para os guias de IBS, CBS e Imposto Seletivo. Cada artigo informa a data de revisão e apresenta links para a legislação e as fontes oficiais.</p>
 <div class="rtc-article-list">
-  {% assign articles = site.posts | sort: 'series_order' %}
+  {% assign articles = site.posts | sort: 'date' | reverse %}
   {% for article in articles %}
   <article class="rtc-article-card">
     <p class="rtc-eyebrow">{{ article.topic | escape }}</p>
