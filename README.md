@@ -155,9 +155,22 @@ e IS, classificações por CST e validade de uma classificação para um DF-e,
 com paridade verificada por oráculo diferencial contra as queries Java. O
 frontend traz a aba Classificações com cenários de uso restauráveis.
 
-A apuração final dos tributos, demais tabelas fiscais, XML
-e os demais endpoints de dados abertos (atores, fundamentações, alíquotas por
-ente, grupos, redutores, transferências e versão) ainda não foram portados. Não use esta versão como
+Oitavo pacote: dados abertos auxiliares — fundamentações legais, alíquotas
+por ente (União/UF/município), grupos de DF-e e de atores, nomenclatura por
+DF-e, validadores NBS/NCM aplicável, classificações por NBS e por atores,
+redutores de compra governamental, cronogramas de transferências CBS/IBS e
+versão da base, completando o `DadosAbertosController` Java. O frontend traz
+a aba Auxiliares.
+
+Nono pacote: serviços operacionais — catálogo de erros
+(`GET /calculadora/observabilidade/erros`), URL de download por plataforma
+(`GET /calculadora/download/url`) e status de versão offline
+(`GET /versao/status`), portados de `ErroService`, `DownloadService` e
+`VersaoOfflineService`. O frontend traz a aba Operacional.
+
+A apuração final dos tributos, demais tabelas fiscais, memória de cálculo,
+XML e o processamento de observabilidade (`POST regime-geral`) ainda não
+foram portados. Não use esta versão como
 substituta integral do Java ou para validação fiscal definitiva.
 
 A API usa contrato Fetch independente do provedor. Existem adaptadores para Node,
@@ -205,6 +218,7 @@ WhatsApp: +55 (85) 98520-5490
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-12-06 | 0.10.0 | Nono pacote: serviços operacionais (catálogo de erros, download por plataforma, status de versão offline); aba Operacional; RTC-030 e RTC-031 validados |
 | 2026-12-02 | 0.9.0 | Oitavo pacote: dados abertos auxiliares completam o controller Java; aba Auxiliares no frontend; RTC-028 e RTC-029 validados |
 | 2026-11-27 | 0.1.0 | Inicialização do projeto e convenções Git |
 | 2026-11-27 | 0.1.1 | Adicionada seção sobre a Reforma Tributária do Consumo com legislação de referência |

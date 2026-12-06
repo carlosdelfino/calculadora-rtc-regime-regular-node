@@ -49,6 +49,8 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 | RTC-027 | Como usuário, quero explorar classificações tributárias no frontend. | Aba Classificações com cenários restauráveis, detalhe de cClassTrib, validade por DF-e e listagens (árvore CST, todas, por CST) com aviso de dados simulados; cliente tipado com cinco métodos e E2E contra backend real; abas registradas declarativamente. |
 | RTC-028 | Como integrador, quero os dados abertos auxiliares restantes do `DadosAbertosController` Java. | GETs `fundamentacoes-legais`, `aliquota-{uniao,uf,municipio}`, `dfe/grupos`, `ator/grupos`, `nomenclatura/{siglaDfe}/{cClassTrib}`, `classificacoes-tributarias/{nbs,nbs-aplicavel,ncm-aplicavel,cbs-ibs/por-atores}`, `redutores-compra-governamental`, `transferencias-{cbs,ibs}` e `versao`; parâmetros obrigatórios e precedência 404/422 como no Java; tabela-verdade A/E/S dos validadores; cache público nas mesmas operações; testes em `backend/test/dados-abertos-auxiliares.test.js` e oráculo diferencial (54 casos). |
 | RTC-029 | Como usuário, quero explorar os dados abertos auxiliares no frontend. | Aba Auxiliares com cenários restauráveis, consulta parametrizada (nomenclatura, validadores, alíquota por ente, fundamentações) e catálogos (grupos DF-e/atores, por NBS, por atores, cronogramas e versão); cliente tipado com doze métodos e E2E contra backend real. |
+| RTC-030 | Como operador, quero os serviços operacionais portados do Java. | `GET /calculadora/observabilidade/erros?codigo=` com catálogo `catalogo-erros.js` (ProblemType + CodigoValidacao, precedência de tipos, 404 desconhecido); `GET /calculadora/download/url?platform=` com normalização trim/minúsculas, 404 desconhecida, 204 sem URL e `{ "downloadUrl" }` configurada; `GET /versao/status` com comparação SemVer por prefixo `major.minor.patch`, igualdade exata de versão/data da base e absorção de falha remota; testes em `backend/test/servicos-operacionais.test.js`. |
+| RTC-031 | Como usuário, quero explorar os recursos operacionais no frontend. | Aba Operacional com cenários restauráveis (erro conhecido/desconhecido, plataforma configurada/sem URL/desconhecida, status de versão); cliente tipado com três métodos e E2E contra backend real. |
 
 ## Contrato e segurança
 
@@ -384,17 +386,41 @@ regenerados sem diferença). A suíte Java não foi executada nem alterada.
 - Logs revisados: `request.failed` com `code`/`status`; nenhum valor fiscal
   nem código consultado registrado.
 
+## Evidências do nono pacote — 2026-12-06
+
+Escopo: RTC-030 e RTC-031, preservando RTC-001 a RTC-029. Foram portados os
+serviços operacionais `ErroService`, `DownloadService` e
+`VersaoOfflineService` do Java em `src/domain/servicos-operacionais.js`, com
+o catálogo versionado `src/data/catalogo-erros.js` extraído dos enums
+`ProblemType` e `CodigoValidacao`. A suíte Java não foi executada nem
+alterada.
+
+- `npm --prefix backend test`: **89 testes aprovados** (antes: 84), cobrindo
+  precedência REG/CAL sobre VAL, 404 de código e plataforma desconhecidos,
+  204 de plataforma sem URL, normalização trim/minúsculas, comparação SemVer
+  tolerante a sufixos e absorção de falha remota com indicadores `false`.
+- `npm --prefix frontend test`: **12 testes de cliente aprovados** (antes: 11).
+- `npm run build`: TypeScript e Vite aprovados; artefatos em `backend/public/`.
+- `npm --prefix frontend run test:e2e`: **12 cenários aprovados** (antes: 11),
+  incluindo erro conhecido, 404 seguro, download 204/404 e status de versão.
+- `npm --prefix backend run test:coverage`: `servicos-operacionais.js` e
+  `catalogo-erros.js` com **100% de linhas** (94,44% de ramos); total do
+  backend: 99,19% de linhas.
+- Logs revisados: `request.failed` com `code`/`status`; nenhum código,
+  plataforma ou valor consultado registrado.
+
 ## Próximas fatias, fora desta entrega
 
 - Cálculo final de IBS/CBS/IS, reduções, diferimento e compras governamentais.
 - Repositórios/tabelas fiscais versionados, classificação e vigência.
-- Totalização, memória de cálculo, XML, download e observabilidade.
+- Totalização, memória de cálculo, XML e processamento de observabilidade.
 - Configuração e validação nativa Vercel/Cloudflare, HTTPS e proteção de tráfego.
 
 ## Changelog
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-12-06 | 0.10.0 | Serviços operacionais (catálogo de erros REG/CAL/VAL, URL de download por plataforma e status de versão offline); aba Operacional no frontend; RTC-030 e RTC-031 validados. |
 | 2026-12-02 | 0.9.0 | Dados abertos auxiliares completam o controller Java (fundamentações, alíquotas por ente, grupos DF-e/atores, nomenclatura, validadores NBS/NCM, por-atores, redutores, transferências, versão); aba Auxiliares; RTC-028 e RTC-029 validados. |
 | 2026-11-29 | 0.6.0 | Serviços de apoio NFS-e (base simples, validador de indicador e consultas de catálogo Flyway); aba Apoio NFS-e no frontend; RTC-021 e RTC-022 validados. |
 | 2026-12-01 | 0.8.0 | Situações e classificações tributárias (CST/cClassTrib, validade por DF-e) com oráculo diferencial; roteamento de dados abertos extensível; aba Classificações no frontend; RTC-025 a RTC-027 validados. |

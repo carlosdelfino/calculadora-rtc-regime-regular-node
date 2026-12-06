@@ -24,6 +24,12 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Nono pacote de migração: serviços operacionais — catálogo de erros
+  (`GET /calculadora/observabilidade/erros`, enums `ProblemType` e
+  `CodigoValidacao`), URL de download por plataforma
+  (`GET /calculadora/download/url`) e status de versão offline
+  (`GET /versao/status`); aba Operacional no frontend; RTC-030 e RTC-031
+  validados.
 - Oitavo pacote de migração: dados abertos auxiliares completam o
   `DadosAbertosController` Java (fundamentações legais, alíquotas por ente,
   grupos de DF-e e de atores, nomenclatura por DF-e, validadores NBS/NCM
