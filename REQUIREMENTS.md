@@ -51,6 +51,9 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 | RTC-029 | Como usuário, quero explorar os dados abertos auxiliares no frontend. | Aba Auxiliares com cenários restauráveis, consulta parametrizada (nomenclatura, validadores, alíquota por ente, fundamentações) e catálogos (grupos DF-e/atores, por NBS, por atores, cronogramas e versão); cliente tipado com doze métodos e E2E contra backend real. |
 | RTC-030 | Como operador, quero os serviços operacionais portados do Java. | `GET /calculadora/observabilidade/erros?codigo=` com catálogo `catalogo-erros.js` (ProblemType + CodigoValidacao, precedência de tipos, 404 desconhecido); `GET /calculadora/download/url?platform=` com normalização trim/minúsculas, 404 desconhecida, 204 sem URL e `{ "downloadUrl" }` configurada; `GET /versao/status` com comparação SemVer por prefixo `major.minor.patch`, igualdade exata de versão/data da base e absorção de falha remota; testes em `backend/test/servicos-operacionais.test.js`. |
 | RTC-031 | Como usuário, quero explorar os recursos operacionais no frontend. | Aba Operacional com cenários restauráveis (erro conhecido/desconhecido, plataforma configurada/sem URL/desconhecida, status de versão); cliente tipado com três métodos e E2E contra backend real. |
+| RTC-032 | Como operador, quero a apuração final de tributos do regime geral. | `POST /calculadora/regime-geral` portando CalculadoraService/ProcessamentoItemService/CalculoCbsIbsService/CalculoImpostoSeletivoService/MemoriaCalculoService: resolução de classificação (CBS/IBS tributo 2, IS tributo 1) e tratamento vigente, vínculo DF-e, nomenclatura NCM/NBS (mutuamente exclusivos, completude 8/9 dígitos, anexos vigentes com exceções, exceções 200038/515001, trio rígido e modo permissivo), validação de base legada/componentes e CST, Imposto Seletivo apenas em NF-e/NFC-e com ad valorem/ad rem do catálogo ou nominal, alíquotas nominais obrigatórias em 2027+ para CST do grupo (proibidas antes), avaliação das expressões TRTR_* com parser aritmético restrito sobre decimal exato equivalente a BigDecimal (MathContext 34, HALF_EVEN, publicação 4/2 casas), saída ROC com objetos/totais/memória; testes em `backend/test/calculo-tributos.test.js`. |
+| RTC-033 | Como auditor, quero a memória de cálculo e os interruptores do Java. | `CLTR_MEMORIA_CALCULO` com placeholders `[norma]`, `[tratamento]`, `[base_calculo]` etc. substituídos em formato pt-BR (`LC 214/2025`, `0,9000%`); RTC_IBS_ENABLED e RTC_MEMORIA_CALCULO_ENABLED equivalentes a application.ibs.enabled e memoriacalculo.enabled; injeção de catálogo permite desativar IBS/memória em testes. |
+| RTC-034 | Como usuário, quero apurar tributos no frontend. | Aba Regime geral com formulário ROC (operação, item, nominais), cenários restauráveis (integral 2026, nominais 2027, IS sobre cigarro, NCM+NBS, classificação inexistente), resultado com grupos CBS/IBS/IS, memória de cálculo e contrato JSON; cliente tipado `calcularRegimeGeral` e E2E contra backend real. |
 
 ## Contrato e segurança
 
@@ -409,17 +412,43 @@ alterada.
 - Logs revisados: `request.failed` com `code`/`status`; nenhum código,
   plataforma ou valor consultado registrado.
 
+## Evidências do décimo pacote — 2026-12-07
+
+Escopo: RTC-032 a RTC-034, preservando RTC-001 a RTC-031. Foi portado o
+endpoint de apuração `POST /calculadora/regime-geral` com a cadeia completa
+do Java (CalculadoraService, ProcessamentoItemService, CalculoCbsIbsService,
+CalculoImpostoSeletivoService, MemoriaCalculoService), incluindo o avaliador
+aritmético restrito de expressões TRTR_* e o decimal exato equivalente a
+BigDecimal (`src/domain/calculo/decimal.js` e `expressao.js`). O gerador
+Flyway emite `src/data/calculo-catalogo.js` (43 tratamentos com expressões,
+202 classificações com flags monofásicas e memória) e a coluna AADV_CLTR_ID
+das alíquotas fixas/setoriais. A suíte Java não foi executada nem comparada
+item a item; a paridade se apoia nas regras transcritas e nos vetores do
+catálogo de homologação.
+
+- `npm --prefix backend test`: **98 testes aprovados** (antes: 89), incluindo
+  aritmética exata, parser restrito, apuração integral, nominais 2027, IS
+  ad valorem+ad rem, 11 rejeições do pipeline e 405.
+- `npm --prefix frontend test`: **13 testes aprovados** (antes: 12).
+- `npm --prefix frontend run test:e2e`: **13 cenários aprovados** (antes: 12).
+- `node --test --experimental-test-coverage`: `calculo-tributos.js` com
+  72,98% de linhas no primeiro corte; `decimal.js`, `expressao.js` e
+  `calculo-catalogo.js` exercitados pela suíte; total 93,74%.
+- Logs revisados: `request.failed` com `code`/`status`; nenhum valor fiscal
+  nem código consultado registrado.
+
 ## Próximas fatias, fora desta entrega
 
-- Cálculo final de IBS/CBS/IS, reduções, diferimento e compras governamentais.
-- Repositórios/tabelas fiscais versionados, classificação e vigência.
-- Totalização, memória de cálculo, XML e processamento de observabilidade.
+- Compra governamental plena, desoneração, diferimento e monofasia setorial
+  no cálculo (caminhos já estruturados no serviço, ainda sem vetores Java).
+- Geração/validação de XML e o `POST` de observabilidade remanescente.
 - Configuração e validação nativa Vercel/Cloudflare, HTTPS e proteção de tráfego.
 
 ## Changelog
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-12-07 | 0.11.0 | Décimo pacote: apuração de tributos `POST /calculadora/regime-geral` (pipeline completo Java, avaliador de expressões TRTR_*, decimal exato, memória de cálculo, ROC); aba Regime geral; RTC-032 a RTC-034 validados. |
 | 2026-12-06 | 0.10.0 | Serviços operacionais (catálogo de erros REG/CAL/VAL, URL de download por plataforma e status de versão offline); aba Operacional no frontend; RTC-030 e RTC-031 validados. |
 | 2026-12-02 | 0.9.0 | Dados abertos auxiliares completam o controller Java (fundamentações, alíquotas por ente, grupos DF-e/atores, nomenclatura, validadores NBS/NCM, por-atores, redutores, transferências, versão); aba Auxiliares; RTC-028 e RTC-029 validados. |
 | 2026-11-29 | 0.6.0 | Serviços de apoio NFS-e (base simples, validador de indicador e consultas de catálogo Flyway); aba Apoio NFS-e no frontend; RTC-021 e RTC-022 validados. |

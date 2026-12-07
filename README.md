@@ -218,6 +218,7 @@ WhatsApp: +55 (85) 98520-5490
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-12-07 | 0.11.0 | Décimo pacote: apuração final de tributos regime-geral (CBS/IBS/IS, ROC, memória de cálculo); aba Regime geral; RTC-032 a RTC-034 validados |
 | 2026-12-06 | 0.10.0 | Nono pacote: serviços operacionais (catálogo de erros, download por plataforma, status de versão offline); aba Operacional; RTC-030 e RTC-031 validados |
 | 2026-12-02 | 0.9.0 | Oitavo pacote: dados abertos auxiliares completam o controller Java; aba Auxiliares no frontend; RTC-028 e RTC-029 validados |
 | 2026-11-27 | 0.1.0 | Inicialização do projeto e convenções Git |
