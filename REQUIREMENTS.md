@@ -16,6 +16,13 @@ os DTOs `BaseCalculoCibsInput` e `BaseCalculoISMercadoriasInput`, e os testes
 `Teste_BaseCalculoCibs_Controller` e `Teste_BaseCalculoIS_Controller`.
 A implementação é de homologação, não uma certificação fiscal nem migração completa.
 
+## Pacote 11 — observabilidade incremental (2026-12-09)
+
+- **RTC-035:** como integrador, quero processar lotes mistos sem perder os itens válidos. Aceitação: ordem por nObj, ponteiro com índice original, estados individuais, total parcial e total null sem sucessos; erros globais interrompem o lote; GET retorna 405/Allow POST. Evidência: `backend/test/calculo-tributos.test.js`.
+- **RTC-036:** como usuário, quero executar um exemplo de lote misto na aba Regime geral. Aceitação: mostrar CALCULADO, INCONSISTENCIA_ENTRADA e ponteiro do segundo item. Evidência: `frontend/e2e/calculadora.spec.ts`.
+- Limite explícito: sem paridade integral de códigos REG/CAL/VAL, sem acumulação de todas as violações por item e sem reprodução do paralelismo Java. Falhas técnicas não expõem mensagens internas. Reutiliza serviço criado pela Factory, Fetch e o limite HTTP de 64 KiB.
+- Evidências: `cd backend && node --test --experimental-test-coverage`: **101/101**; `cd frontend && npm test`: **14/14**; `npm run test:e2e`: **14/14**, TypeScript e build aprovados. Cobertura do motor: 73,26% de linhas (72,98% registrados antes), 59,44% de ramos; HTTP: 100% de linhas. E2E inicialmente bloqueado por Chromium ausente e repetido após instalação. Logs revisados e contagens verificadas por teste. Renderização Jekyll pendente por executável indisponível no bundle; detalhes no artigo.
+
 ## Histórias e critérios de aceitação
 
 | ID | História / requisito | Aceitação e evidência automatizada |

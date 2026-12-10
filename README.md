@@ -18,6 +18,12 @@ do Brasil.
 > A lógica de cálculo, regras de negócio e contratos são portados daquele
 > repositório, que permanece a referência de implementação.
 
+## Pacote 11 — observabilidade por item
+
+`POST /calculadora/observabilidade/regime-geral` recebe o mesmo documento da apuração convencional, preserva sucessos de um lote misto e totaliza somente os itens calculados. Na aba **Regime geral**, use **Executar lote misto** para experimentar. Erros globais continuam interrompendo o lote. Contrato público, sem autenticação; implementação de homologação.
+
+Este é um port incremental: a acumulação de múltiplas violações por item e a equivalência dos códigos REG/CAL/VAL ainda estão pendentes, assim como geração/validação XML e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
+
 ## O que é a Reforma Tributária do Consumo
 
 A Reforma Tributária do Consumo (RTC) é a reforma do Sistema Tributário
