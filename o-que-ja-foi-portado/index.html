@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O que já foi portado do Java para o Node.js — mapa e exemplos</title>
+  <meta name="description" content="Mapa dos seis pacotes já migrados do projeto Java da Receita Federal para a calculadora em Node.js, com exemplos reais de requisições e respostas de cada recurso.">
+  <link rel="canonical" href="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/o-que-ja-foi-portado/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Calculadora RTC — Regime Regular">
+  <meta property="og:title" content="O que já foi portado do Java para o Node.js — mapa e exemplos">
+  <meta property="og:description" content="Mapa dos seis pacotes já migrados do projeto Java da Receita Federal para a calculadora em Node.js, com exemplos reais de requisições e respostas de cada recurso.">
+  <meta property="og:type" content="article">
+  
+  <meta property="article:published_time" content="2026-11-30T10:00:00-03:00">
+  <meta property="article:modified_time" content="2026-11-30T10:00:00-03:00">
+  
+  <meta property="og:url" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/o-que-ja-foi-portado/">
+  
+  <meta property="og:image" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg">
+  
+  <meta name="twitter:title" content="O que já foi portado do Java para o Node.js — mapa e exemplos">
+  <meta name="twitter:description" content="Mapa dos seis pacotes já migrados do projeto Java da Receita Federal para a calculadora em Node.js, com exemplos reais de requisições e respostas de cada recurso.">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/atom+xml" title="Artigos — Calculadora RTC" href="/calculadora-rtc-regime-regular-node/feed.xml">
+  <meta name="theme-color" content="#12304a">
+<meta name="google-site-verification" content="5zRTHm8LU2zXC-hlZtBJqy-wiASgu6ER5PbCu67hqcM">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1710447158146560" crossorigin="anonymous"></script>
+
+<link rel="icon" type="image/svg+xml" href="/calculadora-rtc-regime-regular-node/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/calculadora-rtc-regime-regular-node/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/calculadora-rtc-regime-regular-node/images/favicon-16x16.png">
+<link rel="shortcut icon" href="/calculadora-rtc-regime-regular-node/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/calculadora-rtc-regime-regular-node/images/apple-touch-icon.png">
+<link rel="manifest" href="/calculadora-rtc-regime-regular-node/site.webmanifest">
+
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "O que já foi portado do Java para o Node.js — mapa e exemplos",
+  "description": "Mapa dos seis pacotes já migrados do projeto Java da Receita Federal para a calculadora em Node.js, com exemplos reais de requisições e respostas de cada recurso.",
+  "url": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/o-que-ja-foi-portado/",
+  "mainEntityOfPage": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/o-que-ja-foi-portado/",
+  "datePublished": "2026-11-30T10:00:00-03:00",
+  "dateModified": "2026-11-30T10:00:00-03:00",
+  "inLanguage": "pt-BR",
+  "image": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg",
+  "author": { "@type": "Person", "name": "Carlos Delfino" },
+  "publisher": { "@type": "Organization", "name": "Calculadora RTC — Regime Regular" },
+  "isAccessibleForFree": true
+}
+</script>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link href="/calculadora-rtc-regime-regular-node/assets/css/style.css" rel="stylesheet">
+  <link href="/calculadora-rtc-regime-regular-node/assets/css/rtc-visuals.css" rel="stylesheet">
+</head>
+<body class="page rtc-site page-article">
+  <div id="main-menu-mobile" class="main-menu-mobile">
+  
+  <ul>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+    </li>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+    </li>
+    
+    <li class="">
+      <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+    </li>
+    
+  </ul>
+</div>
+
+  <div id="wrapper" class="wrapper">
+    <div class='header'>
+  <div class="container">
+    <div class="logo">
+      <a href="/calculadora-rtc-regime-regular-node"><img width="244px" height="48px" alt="Calculadora RTC — Regime Regular" src="/calculadora-rtc-regime-regular-node/images/logo/logo.svg" /></a>
+    </div>
+    <div class="logo-mobile">
+      <a href="/calculadora-rtc-regime-regular-node"><img width="40px" height="40px" alt="Calculadora RTC — Regime Regular" src="/calculadora-rtc-regime-regular-node/images/logo/logo-mobile.svg" /></a>
+    </div>
+    <div id="main-menu" class="main-menu">
+  
+  <ul>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+    </li>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+    </li>
+    
+    <li class="">
+      <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+    </li>
+    
+  </ul>
+</div>
+
+    <button id="toggle-main-menu-mobile" class="hamburger hamburger--slider" type="button" aria-label="Mobile Menu">
+  <span class="hamburger-box">
+    <span class="hamburger-inner"></span>
+  </span>
+</button>
+  </div>
+</div>
+
+    <main id="conteudo" class="container pb-6 pt-6 pt-md-8 pb-md-10">
+  <div class="row">
+    <article class="col-12 col-lg-9 rtc-article">
+      <nav class="rtc-breadcrumbs" aria-label="Navegação estrutural">
+        <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="/calculadora-rtc-regime-regular-node/artigos/">Artigos</a>
+      </nav>
+      <header class="rtc-article-header">
+        <p class="rtc-eyebrow">Estado da migração</p>
+        <h1 class="title">O que já foi portado do Java para o Node.js — mapa e exemplos</h1>
+        <p class="rtc-article-lead">Mapa dos seis pacotes já migrados do projeto Java da Receita Federal para a calculadora em Node.js, com exemplos reais de requisições e respostas de cada recurso.</p>
+        <p class="rtc-article-meta">Por Carlos Delfino · Publicado em <time datetime="2026-11-30T10:00:00-03:00">30/11/2026</time></p>
+        <p class="rtc-article-meta">Legislação e fontes conferidas em <time datetime="2026-11-30">30/11/2026</time>.</p>
+      </header>
+      <div class="content rtc-article-content"><p><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;height=200&amp;section=header&amp;text=O%20Que%20J%C3%A1%20Foi%20Portado&amp;fontSize=36&amp;fontAlignY=35&amp;animation=twinkling" alt="header" /></p>
+
+<p><img src="https://visitor-badge.laobi.icu/badge?page_id=RapportTecnologia.AgenticSpace.rtc_o-que-ja-foi-portado" alt="visitors" />
+<a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/License-CC_BY--SA_4.0-blue.svg" alt="License: CC BY-SA 4.0" /></a>
+<img src="https://img.shields.io/badge/Language-Portuguese-brightgreen.svg" alt="Language: Portuguese" />
+<img src="https://img.shields.io/badge/Status-Ongoing-yellow" alt="Status" />
+<a href="https://github.com/RapportTecnologia/AgenticSpace/issues"><img src="https://img.shields.io/github/issues/RapportTecnologia/AgenticSpace" alt="GitHub Issues" /></a></p>
+
+<p>Este artigo é o <strong>mapa do que já existe</strong> na transcodificação Node.js da
+calculadora RTC. A migração é incremental e de homologação: cada pacote
+reproduz as regras fiscais do Java no trecho portado, com vetores oficiais de
+teste, mas <strong>não substitui</strong> a implementação completa — a apuração final dos
+tributos, o XML e os demais dados abertos ainda não foram migrados.</p>
+
+<details class="rtc-article-toc">
+  <summary>Neste artigo</summary>
+
+<ul id="markdown-toc">
+  <li><a href="#visão-geral-dos-seis-pacotes" id="markdown-toc-visão-geral-dos-seis-pacotes">Visão geral dos seis pacotes</a></li>
+  <li><a href="#exemplos-de-uso" id="markdown-toc-exemplos-de-uso">Exemplos de uso</a>    <ul>
+      <li><a href="#base-de-cálculo-cbsibs-de-mercadorias" id="markdown-toc-base-de-cálculo-cbsibs-de-mercadorias">Base de cálculo CBS/IBS de mercadorias</a></li>
+      <li><a href="#base-unificada-nf-enfc-e" id="markdown-toc-base-unificada-nf-enfc-e">Base unificada NF-e/NFC-e</a></li>
+      <li><a href="#base-unificada-nfs-e" id="markdown-toc-base-unificada-nfs-e">Base unificada NFS-e</a></li>
+      <li><a href="#pedágio-por-trechos" id="markdown-toc-pedágio-por-trechos">Pedágio por trechos</a></li>
+      <li><a href="#apoio-nfs-e" id="markdown-toc-apoio-nfs-e">Apoio NFS-e</a></li>
+      <li><a href="#dados-abertos-sexto-pacote" id="markdown-toc-dados-abertos-sexto-pacote">Dados abertos (sexto pacote)</a></li>
+    </ul>
+  </li>
+  <li><a href="#como-o-catálogo-funciona-sem-banco" id="markdown-toc-como-o-catálogo-funciona-sem-banco">Como o catálogo funciona sem banco</a></li>
+  <li><a href="#o-que-falta-portar" id="markdown-toc-o-que-falta-portar">O que falta portar</a></li>
+  <li><a href="#changelog" id="markdown-toc-changelog">Changelog</a></li>
+</ul>
+
+</details>
+
+<h2 id="visão-geral-dos-seis-pacotes">Visão geral dos seis pacotes</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Pacote</th>
+      <th>Origem Java</th>
+      <th>Endpoints</th>
+      <th>Requisitos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Bases de mercadorias</td>
+      <td><code class="language-plaintext highlighter-rouge">BaseCalculoService</code></td>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/cbs-ibs-mercadorias</code>, <code class="language-plaintext highlighter-rouge">/is-mercadorias</code></td>
+      <td>RTC-001 a RTC-008</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Base unificada NF-e/NFC-e</td>
+      <td><code class="language-plaintext highlighter-rouge">BaseCalculoUnificadaService</code></td>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/base-calculo-unificada</code></td>
+      <td>RTC-009 a RTC-013</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Base unificada NFS-e</td>
+      <td><code class="language-plaintext highlighter-rouge">BaseCalculoUnificadaNfseService</code></td>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/base-calculo-unificada-nfse</code></td>
+      <td>RTC-014 a RTC-018</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Pedágio</td>
+      <td><code class="language-plaintext highlighter-rouge">PedagioService</code></td>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/pedagio</code></td>
+      <td>RTC-019 e RTC-020</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Apoio NFS-e</td>
+      <td><code class="language-plaintext highlighter-rouge">NfseService</code> + <code class="language-plaintext highlighter-rouge">IndicadorOperacaoRepository</code></td>
+      <td><code class="language-plaintext highlighter-rouge">POST</code>/<code class="language-plaintext highlighter-rouge">GET</code> em <code class="language-plaintext highlighter-rouge">/calculadora/nfse/*</code></td>
+      <td>RTC-021 e RTC-022</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Dados abertos</td>
+      <td><code class="language-plaintext highlighter-rouge">DadosAbertosService</code> (localidades e nomenclaturas)</td>
+      <td><code class="language-plaintext highlighter-rouge">GET</code> em <code class="language-plaintext highlighter-rouge">/calculadora/dados-abertos/*</code></td>
+      <td>RTC-023 e RTC-024</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Todos os endpoints são públicos, sem autenticação, utilizáveis por humanos e
+agentes, e documentados em <code class="language-plaintext highlighter-rouge">/openapi.json</code>, <code class="language-plaintext highlighter-rouge">/swagger</code> e <code class="language-plaintext highlighter-rouge">/redoc</code>.</p>
+
+<h2 id="exemplos-de-uso">Exemplos de uso</h2>
+
+<h3 id="base-de-cálculo-cbsibs-de-mercadorias">Base de cálculo CBS/IBS de mercadorias</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-X</span> POST http://localhost:3000/calculadora/base-calculo/cbs-ibs-mercadorias <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'content-type: application/json'</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"anoFatoGerador": 2026, "vProd": "1500.00", "vFrete": "50.00", "vDesc": "260.00"}'</span>
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w"> </span><span class="nl">"baseCalculo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1290.00"</span><span class="p">,</span><span class="w"> </span><span class="nl">"nest_step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Componentes monetários viajam como <strong>strings decimais</strong> e a aritmética interna
+usa <code class="language-plaintext highlighter-rouge">BigInt</code> escalonado — nenhum <code class="language-plaintext highlighter-rouge">Number</code> de ponto flutuante toca valores
+fiscais.</p>
+
+<h3 id="base-unificada-nf-enfc-e">Base unificada NF-e/NFC-e</h3>
+
+<p>Uma operação retorna as três bases (RG, IS e Simples Nacional) com avisos
+sobre componentes ignorados por modelo, natureza ou vigência:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-X</span> POST http://localhost:3000/calculadora/base-calculo/base-calculo-unificada <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'content-type: application/json'</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"anoFatoGerador": 2026, "tipoDocumento": 55, "natureza": "BEM", "vProd": "1000.00", "vSeg": "100.00", "vDesc": "250.00"}'</span>
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w"> </span><span class="nl">"baseRG"</span><span class="p">:</span><span class="w"> </span><span class="s2">"850.00"</span><span class="p">,</span><span class="w"> </span><span class="nl">"baseIS"</span><span class="p">:</span><span class="w"> </span><span class="s2">"850.00"</span><span class="p">,</span><span class="w"> </span><span class="nl">"baseSN"</span><span class="p">:</span><span class="w"> </span><span class="s2">"850.00"</span><span class="p">,</span><span class="w"> </span><span class="nl">"avisos"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nl">"nest_step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="base-unificada-nfs-e">Base unificada NFS-e</h3>
+
+<p>Distinção importante do Java: falhas estruturais retornam 422, mas <strong>erros de
+negócio chegam em <code class="language-plaintext highlighter-rouge">erros</code> com HTTP 200</strong> — regime ausente, documento sem
+descrição, base negativa. O Simples Nacional, os documentos de ajuste
+(<code class="language-plaintext highlighter-rouge">tpAjusteBC</code> 9, 101–105, 199) e a locação 9903 com copropriedade em precisão
+de 10⁻²⁴ já estão portados.</p>
+
+<h3 id="pedágio-por-trechos">Pedágio por trechos</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-X</span> POST http://localhost:3000/calculadora/pedagio <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'content-type: application/json'</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"dataHoraEmissao": "2026-06-01", "codigoMunicipioOrigem": 3550308, "ufMunicipioOrigem": "SP", "cst": "000", "cClassTrib": "000001", "baseCalculo": "200.00", "trechos": [
+      {"numero": 1, "municipio": 3550308, "uf": "SP", "extensao": "10"},
+      {"numero": 2, "municipio": 3552205, "uf": "SP", "extensao": "20"},
+      {"numero": 3, "municipio": 3509502, "uf": "SP", "extensao": "30"},
+      {"numero": 4, "municipio": 3520400, "uf": "SP", "extensao": "40"}]}'</span>
+</code></pre></div></div>
+
+<p>O rateio replica <code class="language-plaintext highlighter-rouge">ArredondamentoUtils.ratearValorFiscal</code>: parcela exata em
+unidades de 10⁻³⁶, total arredondado uma única vez com HALF_EVEN, centavos
+restantes distribuídos por <strong>maior resto</strong> com desempate pelo menor trecho —
+o vetor oficial produz CBS de 1.80 e IBS estadual de 0.20.</p>
+
+<h3 id="apoio-nfs-e">Apoio NFS-e</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-X</span> POST http://localhost:3000/calculadora/nfse/base-calculo <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'content-type: application/json'</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"anoFatoGerador": 2026, "valorServico": "100.00", "descontoIncondicional": "5.00", "vCalcReeRepRes": "6.00", "vCalcDedRedIBSCBS": "4.00", "iss": "5.00", "pis": "1.65", "cofins": "7.60"}'</span>
+<span class="c"># → { "baseCalculo": 70.75, ... }</span>
+
+curl <span class="nt">-X</span> POST http://localhost:3000/calculadora/nfse/indicador-operacao/validate <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'content-type: application/json'</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"nbs": "115021000", "cClassTrib": "000001", "cIndOp": "100301", "dataOcorrenciaFatoGerador": "2026-01-01"}'</span>
+<span class="c"># → { "valido": true, ... }</span>
+</code></pre></div></div>
+
+<p>Os GETs cobrem <code class="language-plaintext highlighter-rouge">local-operacao</code>, <code class="language-plaintext highlighter-rouge">indicador-operacao</code> (com filtro NBS e
+fallback geral), <code class="language-plaintext highlighter-rouge">locais-fornecimento</code>, <code class="language-plaintext highlighter-rouge">locais-incidencia</code> e
+<code class="language-plaintext highlighter-rouge">situacoes-classificacoes-tributarias</code> (fallback <code class="language-plaintext highlighter-rouge">000001</code>, como no Java).</p>
+
+<h3 id="dados-abertos-sexto-pacote">Dados abertos (sexto pacote)</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="s1">'http://localhost:3000/calculadora/dados-abertos/ncm?ncm=24021000&amp;data=2027-01-01'</span>
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tributadoPeloImpostoSeletivo"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"temAliquotaAdRem"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"aliquotaAdRem"</span><span class="p">:</span><span class="w"> </span><span class="mf">21.3</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"unidade"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VN"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"capitulo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fumo e sucedâneos manufaturados do fumo"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"nest_step"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>O NCM 24021000 só é tributado a partir de 2027 — a alíquota do IS tem
+vigência própria e a seleção hierárquica usa o <strong>prefixo mais longo</strong> do
+código, com exceções eliminando o vínculo nos dois sentidos, como na consulta
+JPA original. A partir de 2027 a resposta traz também o cabeçalho
+<code class="language-plaintext highlighter-rouge">x-warning-dados-simulados</code>, e UFs/municípios/NCMs vigentes usam
+<code class="language-plaintext highlighter-rouge">Cache-Control: public, max-age=3600</code>, igual ao Java.</p>
+
+<p>Demais consultas: <code class="language-plaintext highlighter-rouge">/nbs</code>, <code class="language-plaintext highlighter-rouge">/nbs/lista</code>, <code class="language-plaintext highlighter-rouge">/ncm/vigentes</code> e
+<code class="language-plaintext highlighter-rouge">/nbs-aplicaveis?cClassTrib=</code> — esta última retorna todas as NBS quando a
+classificação não possui vínculo registrado, e lista vazia quando a
+nomenclatura não inclui <code class="language-plaintext highlighter-rouge">NBS</code>.</p>
+
+<h2 id="como-o-catálogo-funciona-sem-banco">Como o catálogo funciona sem banco</h2>
+
+<p>Os dados vivem em arquivos versionados (<code class="language-plaintext highlighter-rouge">src/data/*.js</code>) gerados por
+<code class="language-plaintext highlighter-rouge">scripts/gerar-catalogo-flyway.mjs</code>, que reexecuta as 74 migrações Flyway do
+projeto Java em SQLite embarcado (<code class="language-plaintext highlighter-rouge">node:sqlite</code>) e exporta as tabelas
+consultadas — 15.162 NCMs, 1.237 NBS, 5.573 municípios, vínculos e alíquotas.
+O script é determinístico e roda com <code class="language-plaintext highlighter-rouge">npm run catalogo:nfse</code>; o runtime não
+depende de banco.</p>
+
+<h2 id="o-que-falta-portar">O que falta portar</h2>
+
+<ul>
+  <li>Apuração final de IBS/CBS/IS, reduções, diferimento e compras
+governamentais.</li>
+  <li>Demais endpoints de dados abertos: classificações por CST/atores,
+fundamentações legais, alíquota por ente, validade DF-e, nomenclatura por
+DF-e, validadores NCM/NBS aplicável, grupos, atores, redutores,
+transferências e versão da base.</li>
+  <li>Totalização e geração de XML.</li>
+  <li>Validação nativa e deploy em Vercel e Cloudflare Workers.</li>
+</ul>
+
+<h2 id="changelog">Changelog</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Versão</th>
+      <th>Descrição</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-11-30</td>
+      <td>0.1.0</td>
+      <td>Mapa dos seis pacotes portados com exemplos de requisição/resposta</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;height=100&amp;section=footer&amp;animation=twinkling" alt="footer" /></p>
+</div>
+      <aside class="rtc-related" aria-labelledby="continue-lendo">
+        <h2 id="continue-lendo">Continue lendo</h2>
+        <ul>
+          
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/observabilidade-e-situacao-da-migracao/">Java para Node.js: observabilidade por item e balanço da migração</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/historia-da-reforma-tributaria-do-consumo/">História da Reforma Tributária do Consumo</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/ibs-como-aplicar/">IBS: como aplicar</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/cbs-como-aplicar/">CBS: como aplicar</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/imposto-seletivo-como-aplicar/">Imposto Seletivo: como aplicar</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/como-colaborar-testar-e-usar/">Como colaborar, testar e usar a Calculadora RTC Node</a></li>
+            
+          
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/migracao-java-node-nove-pacotes/">Migração Java → Node.js: nove pacotes portados, o que já funciona</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/como-emitir-nfse-simples-nacional/">Simples Nacional: como emitir nota de serviço no Emissor Nacional</a></li>
+            
+          
+        </ul>
+        <a href="/calculadora-rtc-regime-regular-node/artigos/">Ver todos os artigos</a>
+      </aside>
+    </article>
+  </div>
+</main>
+
+  </div>
+  <div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="footer-inner">
+          <h2 class="footer-title">Calculadora RTC — Regime Regular</h2>
+          <ul>
+            
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+            </li>
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+            </li>
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/privacidade/">Privacidade</a>
+            </li>
+            
+            <li class="">
+              <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="sub-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="sub-footer-inner">
+          
+            <div class="social">
+  
+    <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/github.svg" title="Repositório no GitHub" alt="Repositório no GitHub" /></a>
+  
+    <a href="mailto:consultoria@carlosdelfino.eti.br" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/email.svg" title="Email de contato" alt="Email de contato" /></a>
+  
+    <a href="https://rapport.tec.br" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/website.svg" title="Rapport Tecnologia" alt="Rapport Tecnologia" /></a>
+  
+</div>
+
+          
+          
+          <div class="copyright">Free Jekyll theme by <a class="zerostatic" href="https://www.zerostatic.io">www.zerostatic.io</a></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="/calculadora-rtc-regime-regular-node/assets/js/scripts.js"></script>
+  
+    
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-21710445-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'UA-21710445-1');
+    </script>
+    
+
+  <div id="rtc-cookie-banner" class="rtc-cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>
+    Usamos cookies de análise (Google Analytics) e publicidade (Google AdSense)
+    para melhorar sua experiência. Veja nossa
+    <a href="/calculadora-rtc-regime-regular-node/privacidade/">Política de Privacidade</a>.
+  </p>
+  <div class="rtc-cookie-actions">
+    <button type="button" id="rtc-cookie-accept" class="rtc-cookie-btn rtc-cookie-btn--accept">Aceitar</button>
+    <button type="button" id="rtc-cookie-reject" class="rtc-cookie-btn rtc-cookie-btn--reject">Rejeitar</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'rtc-cookie-consent';
+    var banner = document.getElementById('rtc-cookie-banner');
+    if (!banner || localStorage.getItem(KEY)) return;
+    banner.hidden = false;
+    function choose(value) {
+      localStorage.setItem(KEY, value);
+      banner.hidden = true;
+    }
+    document.getElementById('rtc-cookie-accept').addEventListener('click', function () { choose('accepted'); });
+    document.getElementById('rtc-cookie-reject').addEventListener('click', function () { choose('rejected'); });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migração Java → Node.js: nove pacotes portados, o que já funciona</title>
+  <meta name="description" content="Panorama dos nove pacotes já migrados da calculadora RTC Java para o backend Node.js, com exemplos de requisição/resposta de cada família de endpoints e o que ainda falta portar.">
+  <link rel="canonical" href="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/migracao-java-node-nove-pacotes/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Calculadora RTC — Regime Regular">
+  <meta property="og:title" content="Migração Java → Node.js: nove pacotes portados, o que já funciona">
+  <meta property="og:description" content="Panorama dos nove pacotes já migrados da calculadora RTC Java para o backend Node.js, com exemplos de requisição/resposta de cada família de endpoints e o que ainda falta portar.">
+  <meta property="og:type" content="article">
+  
+  <meta property="article:published_time" content="2026-12-06T10:00:00-03:00">
+  <meta property="article:modified_time" content="2026-12-06T10:00:00-03:00">
+  
+  <meta property="og:url" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/migracao-java-node-nove-pacotes/">
+  
+  <meta property="og:image" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg">
+  
+  <meta name="twitter:title" content="Migração Java → Node.js: nove pacotes portados, o que já funciona">
+  <meta name="twitter:description" content="Panorama dos nove pacotes já migrados da calculadora RTC Java para o backend Node.js, com exemplos de requisição/resposta de cada família de endpoints e o que ainda falta portar.">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/atom+xml" title="Artigos — Calculadora RTC" href="/calculadora-rtc-regime-regular-node/feed.xml">
+  <meta name="theme-color" content="#12304a">
+<meta name="google-site-verification" content="5zRTHm8LU2zXC-hlZtBJqy-wiASgu6ER5PbCu67hqcM">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1710447158146560" crossorigin="anonymous"></script>
+
+<link rel="icon" type="image/svg+xml" href="/calculadora-rtc-regime-regular-node/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/calculadora-rtc-regime-regular-node/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/calculadora-rtc-regime-regular-node/images/favicon-16x16.png">
+<link rel="shortcut icon" href="/calculadora-rtc-regime-regular-node/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/calculadora-rtc-regime-regular-node/images/apple-touch-icon.png">
+<link rel="manifest" href="/calculadora-rtc-regime-regular-node/site.webmanifest">
+
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Migração Java → Node.js: nove pacotes portados, o que já funciona",
+  "description": "Panorama dos nove pacotes já migrados da calculadora RTC Java para o backend Node.js, com exemplos de requisição/resposta de cada família de endpoints e o que ainda falta portar.",
+  "url": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/migracao-java-node-nove-pacotes/",
+  "mainEntityOfPage": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/migracao-java-node-nove-pacotes/",
+  "datePublished": "2026-12-06T10:00:00-03:00",
+  "dateModified": "2026-12-06T10:00:00-03:00",
+  "inLanguage": "pt-BR",
+  "image": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg",
+  "author": { "@type": "Person", "name": "Carlos Delfino" },
+  "publisher": { "@type": "Organization", "name": "Calculadora RTC — Regime Regular" },
+  "isAccessibleForFree": true
+}
+</script>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link href="/calculadora-rtc-regime-regular-node/assets/css/style.css" rel="stylesheet">
+  <link href="/calculadora-rtc-regime-regular-node/assets/css/rtc-visuals.css" rel="stylesheet">
+</head>
+<body class="page rtc-site page-article">
+  <div id="main-menu-mobile" class="main-menu-mobile">
+  
+  <ul>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+    </li>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+    </li>
+    
+    <li class="">
+      <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+    </li>
+    
+  </ul>
+</div>
+
+  <div id="wrapper" class="wrapper">
+    <div class='header'>
+  <div class="container">
+    <div class="logo">
+      <a href="/calculadora-rtc-regime-regular-node"><img width="244px" height="48px" alt="Calculadora RTC — Regime Regular" src="/calculadora-rtc-regime-regular-node/images/logo/logo.svg" /></a>
+    </div>
+    <div class="logo-mobile">
+      <a href="/calculadora-rtc-regime-regular-node"><img width="40px" height="40px" alt="Calculadora RTC — Regime Regular" src="/calculadora-rtc-regime-regular-node/images/logo/logo-mobile.svg" /></a>
+    </div>
+    <div id="main-menu" class="main-menu">
+  
+  <ul>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+    </li>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+    </li>
+    
+    <li class="">
+      <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+    </li>
+    
+  </ul>
+</div>
+
+    <button id="toggle-main-menu-mobile" class="hamburger hamburger--slider" type="button" aria-label="Mobile Menu">
+  <span class="hamburger-box">
+    <span class="hamburger-inner"></span>
+  </span>
+</button>
+  </div>
+</div>
+
+    <main id="conteudo" class="container pb-6 pt-6 pt-md-8 pb-md-10">
+  <div class="row">
+    <article class="col-12 col-lg-9 rtc-article">
+      <nav class="rtc-breadcrumbs" aria-label="Navegação estrutural">
+        <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="/calculadora-rtc-regime-regular-node/artigos/">Artigos</a>
+      </nav>
+      <header class="rtc-article-header">
+        <p class="rtc-eyebrow">Estado da migração</p>
+        <h1 class="title">Migração Java → Node.js: nove pacotes portados, o que já funciona</h1>
+        <p class="rtc-article-lead">Panorama dos nove pacotes já migrados da calculadora RTC Java para o backend Node.js, com exemplos de requisição/resposta de cada família de endpoints e o que ainda falta portar.</p>
+        <p class="rtc-article-meta">Por Carlos Delfino · Publicado em <time datetime="2026-12-06T10:00:00-03:00">06/12/2026</time></p>
+        <p class="rtc-article-meta">Legislação e fontes conferidas em <time datetime="2026-12-06">06/12/2026</time>.</p>
+      </header>
+      <div class="content rtc-article-content"><p><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;height=200&amp;section=header&amp;text=Nove%20Pacotes%20Portados&amp;fontSize=36&amp;fontAlignY=35&amp;animation=twinkling" alt="header" /></p>
+
+<p><img src="https://visitor-badge.laobi.icu/badge?page_id=RapportTecnologia.AgenticSpace.rtc_nove-pacotes-portados" alt="visitors" />
+<a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/License-CC_BY--SA_4.0-blue.svg" alt="License: CC BY-SA 4.0" /></a>
+<img src="https://img.shields.io/badge/Language-Portuguese-brightgreen.svg" alt="Language: Portuguese" />
+<img src="https://img.shields.io/badge/Status-Ongoing-yellow" alt="Status" />
+<a href="https://github.com/RapportTecnologia/AgenticSpace/issues"><img src="https://img.shields.io/github/issues/RapportTecnologia/AgenticSpace" alt="GitHub Issues" /></a></p>
+
+<p>A transcodificação da calculadora RTC do projeto Java para Node.js chegou ao
+<strong>nono pacote</strong>. Este artigo apresenta o que já está funcional — com exemplos
+reais de requisição e resposta — e o que permanece no backlog. A migração é
+incremental e de homologação: cada pacote reproduz as regras do Java no trecho
+portado, mas <strong>não substitui</strong> a implementação completa (apuração final dos
+tributos e XML seguem pendentes).</p>
+
+<details class="rtc-article-toc">
+  <summary>Sumário</summary>
+
+  <ul>
+    <li><a href="#arquitetura-preservada">Arquitetura preservada</a></li>
+    <li><a href="#bases-de-cálculo-pacotes-14">Bases de cálculo (pacotes 1–4)</a></li>
+    <li><a href="#apoio-nfs-e-pacote-5">Apoio NFS-e (pacote 5)</a></li>
+    <li><a href="#dados-abertos-pacotes-68">Dados abertos (pacotes 6–8)</a></li>
+    <li><a href="#serviços-operacionais-pacote-9">Serviços operacionais (pacote 9)</a></li>
+    <li><a href="#frontend-de-exemplos">Frontend de exemplos</a></li>
+    <li><a href="#o-que-falta-portar">O que falta portar</a></li>
+    <li><a href="#como-executar-e-testar">Como executar e testar</a></li>
+  </ul>
+
+</details>
+
+<h2 id="arquitetura-preservada">Arquitetura preservada</h2>
+
+<p>O backend Node usa um contrato <strong>Fetch</strong> (<code class="language-plaintext highlighter-rouge">Request</code>/<code class="language-plaintext highlighter-rouge">Response</code>) independente
+do servidor: a mesma aplicação atende o servidor Node local e os adaptadores
+para Vercel e Cloudflare Workers. Os serviços de domínio não importam APIs do
+provedor; a composição fica na <code class="language-plaintext highlighter-rouge">ServiceFactory</code>, e os catálogos fiscais são
+gerados por replay das migrações Flyway do Java em SQLite (<code class="language-plaintext highlighter-rouge">node:sqlite</code>) —
+sem banco em runtime.</p>
+
+<p>Decimais fiscais são manipulados como inteiros escalados (precisão interna de
+10⁻³⁶ no rateio) e publicados como strings com arredondamento <code class="language-plaintext highlighter-rouge">HALF_EVEN</code>,
+como no Java. Erros trafegam código, mensagem e <code class="language-plaintext highlighter-rouge">nest_step</code> — sem stack trace.</p>
+
+<h2 id="bases-de-cálculo-pacotes-14">Bases de cálculo (pacotes 1–4)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Pacote</th>
+      <th>Endpoint</th>
+      <th>Origem Java</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/cbs-ibs-mercadorias</code>, <code class="language-plaintext highlighter-rouge">…/is-mercadorias</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BaseCalculoService</code></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/base-calculo-unificada</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BaseCalculoUnificadaService</code></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/base-calculo-unificada-nfse</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BaseCalculoUnificadaNfseService</code></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/pedagio</code></td>
+      <td><code class="language-plaintext highlighter-rouge">PedagioService</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Exemplo — base unificada NF-e:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-s</span> http://localhost:3107/calculadora/base-calculo/base-calculo-unificada <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'content-type: application/json'</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"naturezaOperacao":"venda","modelo":"55","vProd":"1000.00","vDesc":"100.00"}'</span>
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w"> </span><span class="nl">"baseRG"</span><span class="p">:</span><span class="w"> </span><span class="s2">"900.00"</span><span class="p">,</span><span class="w"> </span><span class="nl">"baseIS"</span><span class="p">:</span><span class="w"> </span><span class="s2">"900.00"</span><span class="p">,</span><span class="w"> </span><span class="nl">"baseSN"</span><span class="p">:</span><span class="w"> </span><span class="s2">"900.00"</span><span class="p">,</span><span class="w"> </span><span class="nl">"avisos"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>O pacote NFS-e preserva a distinção do Java entre <strong>erros de negócio</strong>
+(<code class="language-plaintext highlighter-rouge">erros</code> no corpo com HTTP 200) e falhas estruturais (422), incluindo Simples
+Nacional, documentos de ajuste e locação 99.03 com copropriedade.</p>
+
+<p>O pedágio rateia CBS, IBS estadual e municipal por trechos geográficos usando
+o algoritmo do <strong>maior resto</strong> de <code class="language-plaintext highlighter-rouge">ArredondamentoUtils.ratearValorFiscal</code>,
+sobre catálogos IBGE e de alíquotas extraídos do Flyway.</p>
+
+<h2 id="apoio-nfs-e-pacote-5">Apoio NFS-e (pacote 5)</h2>
+
+<p>Sete endpoints do <code class="language-plaintext highlighter-rouge">NfseService</code>: base simples com vigências 2026/2027/2033,
+validador de combinação <code class="language-plaintext highlighter-rouge">nbs + cClassTrib + cIndOp + cTribNac</code> (com o
+<code class="language-plaintext highlighter-rouge">cTribNac</code> formatado como no Java: <code class="language-plaintext highlighter-rouge">0101</code> → <code class="language-plaintext highlighter-rouge">1.01</code>) e os catálogos
+<code class="language-plaintext highlighter-rouge">local-operacao</code>, <code class="language-plaintext highlighter-rouge">indicador-operacao</code>, <code class="language-plaintext highlighter-rouge">locais-fornecimento</code>,
+<code class="language-plaintext highlighter-rouge">locais-incidencia</code> e <code class="language-plaintext highlighter-rouge">situacoes-classificacoes-tributarias</code>.</p>
+
+<h2 id="dados-abertos-pacotes-68">Dados abertos (pacotes 6–8)</h2>
+
+<p>O <code class="language-plaintext highlighter-rouge">DadosAbertosController</code> Java foi portado <strong>integralmente</strong> em três pacotes:</p>
+
+<ul>
+  <li><strong>Localidades e nomenclaturas</strong>: <code class="language-plaintext highlighter-rouge">ufs</code>, <code class="language-plaintext highlighter-rouge">ufs/municipios</code>, <code class="language-plaintext highlighter-rouge">ncm</code>,
+<code class="language-plaintext highlighter-rouge">ncm/vigentes</code>, <code class="language-plaintext highlighter-rouge">nbs</code>, <code class="language-plaintext highlighter-rouge">nbs/lista</code>, <code class="language-plaintext highlighter-rouge">nbs-aplicaveis</code> — hierarquia de
+descrições, tributação do Imposto Seletivo por alíquota vigente (prefixo
+mais longo com exceções, como na JPA) e <code class="language-plaintext highlighter-rouge">Cache-Control: public, max-age=3600</code>.</li>
+  <li><strong>Situações e classificações</strong>: árvore CST → classificações por DF-e,
+detalhes CBS/IBS e IS (tratamento, reduções, créditos) e validade de uma
+classificação para um documento fiscal.</li>
+  <li><strong>Auxiliares</strong>: fundamentações legais, alíquota por ente, grupos de DF-e e
+de atores, nomenclatura por DF-e, validadores NBS/NCM aplicável (tabela
+verdade A/E/S), redutores de compra governamental, transferências CBS/IBS e
+versão da base.</li>
+</ul>
+
+<p>A paridade foi verificada por <strong>oráculo diferencial</strong>: as queries Java
+executadas sobre o replay SQLite foram comparadas à saída do serviço Node em
+<strong>7.252 casos (pacote 7) e 54 casos (pacote 8), sem divergências</strong>.</p>
+
+<h2 id="serviços-operacionais-pacote-9">Serviços operacionais (pacote 9)</h2>
+
+<p>Três endpoints de apoio, sem acoplamento ao cálculo:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Catálogo de erros (ErroService: ProblemType + CodigoValidacao)</span>
+curl <span class="nt">-s</span> <span class="s1">'http://localhost:3107/calculadora/observabilidade/erros?codigo=REG-002'</span>
+<span class="c"># {"codigo":"REG-002","titulo":"...","descricao":"..."}</span>
+<span class="c"># código desconhecido → 404</span>
+
+<span class="c"># URL de download por plataforma (DownloadService)</span>
+curl <span class="nt">-s</span> <span class="s1">'http://localhost:3107/calculadora/download/url?platform=windows'</span>
+<span class="c"># {"downloadUrl":"..."} | 204 sem URL configurada | 404 desconhecida</span>
+
+<span class="c"># Status de versão offline (VersaoOfflineService)</span>
+curl <span class="nt">-s</span> http://localhost:3107/versao/status
+<span class="c"># {"aplicacaoAtualizada":true,"dbAtualizada":true,"dataDbAtualizada":false,</span>
+<span class="c">#  "versaoAplicacaoLocal":"0.10.0","versaoAplicacaoRemota":"0.10.0",...}</span>
+</code></pre></div></div>
+
+<p>A comparação de versões usa prefixo SemVer <code class="language-plaintext highlighter-rouge">major.minor.patch</code> tolerante a
+sufixos; versão e data da base exigem igualdade exata; falha remota é absorvida
+com indicadores <code class="language-plaintext highlighter-rouge">false</code> — o mesmo comportamento do perfil offline do Java.</p>
+
+<h2 id="frontend-de-exemplos">Frontend de exemplos</h2>
+
+<p>O frontend (React + TypeScript + Vite, servido de <code class="language-plaintext highlighter-rouge">backend/public/</code>) registra
+as abas de forma declarativa — cada pacote entra com uma linha:</p>
+
+<p><strong>Bases · Bases unificadas · Bases NFS-e · Pedágio · Apoio NFS-e ·
+Dados abertos · Classificações · Auxiliares · Operacional</strong></p>
+
+<p>Todas as abas oferecem cenários restauráveis, formulários editáveis, painel de
+resultado estruturado, contrato JSON expandível e exibição segura de erros.
+Nenhuma regra fiscal é replicada no navegador.</p>
+
+<h2 id="o-que-falta-portar">O que falta portar</h2>
+
+<ul>
+  <li>Apuração final de IBS/CBS/IS (<code class="language-plaintext highlighter-rouge">CalculoCbsIbsService</code>,
+<code class="language-plaintext highlighter-rouge">CalculoImpostoSeletivoService</code>, <code class="language-plaintext highlighter-rouge">CalculoTributoService</code>, <code class="language-plaintext highlighter-rouge">ProcessamentoItemService</code>).</li>
+  <li>Memória/detalhes do cálculo (<code class="language-plaintext highlighter-rouge">MemoriaCalculoService</code>).</li>
+  <li>Geração e validação de XML (<code class="language-plaintext highlighter-rouge">XMLController</code>, <code class="language-plaintext highlighter-rouge">NfeXmlService</code>, <code class="language-plaintext highlighter-rouge">NfceXmlService</code>,
+<code class="language-plaintext highlighter-rouge">NfseXmlService</code>, CT-e, BP-e, NF3e).</li>
+  <li>Processamento de observabilidade (<code class="language-plaintext highlighter-rouge">POST regime-geral</code>).</li>
+  <li>Deploy e validação nativa Vercel/Cloudflare (adaptadores têm apenas testes
+de contrato locais).</li>
+</ul>
+
+<h2 id="como-executar-e-testar">Como executar e testar</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nt">--prefix</span> backend <span class="nb">test</span>        <span class="c"># suíte do backend (89 testes)</span>
+npm <span class="nt">--prefix</span> backend run <span class="nb">test</span>:coverage
+npm <span class="nt">--prefix</span> frontend <span class="nb">test</span>       <span class="c"># testes do cliente tipado (12)</span>
+npm run build                    <span class="c"># Vite → backend/public/</span>
+npm <span class="nt">--prefix</span> frontend run <span class="nb">test</span>:e2e   <span class="c"># Playwright contra o backend real (12)</span>
+</code></pre></div></div>
+
+<p>Servidor de desenvolvimento: <code class="language-plaintext highlighter-rouge">npm --prefix backend run dev</code> (porta 3107), com
+<code class="language-plaintext highlighter-rouge">GET /health</code>, <code class="language-plaintext highlighter-rouge">/openapi.json</code>, <code class="language-plaintext highlighter-rouge">/swagger</code> e <code class="language-plaintext highlighter-rouge">/redoc</code>. O guia completo de
+contribuição está em <a href="./2026-11-29-como-colaborar-testar-e-usar.md">Como colaborar, testar e usar</a>,
+e o mapa detalhado dos seis primeiros pacotes em
+<a href="./2026-11-30-o-que-ja-foi-portado.md">O que já foi portado</a>.</p>
+
+<h2 id="changelog">Changelog</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Versão</th>
+      <th>Descrição</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-12-06</td>
+      <td>0.1.0</td>
+      <td>Panorama dos nove pacotes portados com exemplos de cada família de endpoints</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;height=100&amp;section=footer&amp;animation=twinkling" alt="footer" /></p>
+</div>
+      <aside class="rtc-related" aria-labelledby="continue-lendo">
+        <h2 id="continue-lendo">Continue lendo</h2>
+        <ul>
+          
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/observabilidade-e-situacao-da-migracao/">Java para Node.js: observabilidade por item e balanço da migração</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/historia-da-reforma-tributaria-do-consumo/">História da Reforma Tributária do Consumo</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/ibs-como-aplicar/">IBS: como aplicar</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/cbs-como-aplicar/">CBS: como aplicar</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/imposto-seletivo-como-aplicar/">Imposto Seletivo: como aplicar</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/como-colaborar-testar-e-usar/">Como colaborar, testar e usar a Calculadora RTC Node</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/o-que-ja-foi-portado/">O que já foi portado do Java para o Node.js — mapa e exemplos</a></li>
+            
+          
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/como-emitir-nfse-simples-nacional/">Simples Nacional: como emitir nota de serviço no Emissor Nacional</a></li>
+            
+          
+        </ul>
+        <a href="/calculadora-rtc-regime-regular-node/artigos/">Ver todos os artigos</a>
+      </aside>
+    </article>
+  </div>
+</main>
+
+  </div>
+  <div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="footer-inner">
+          <h2 class="footer-title">Calculadora RTC — Regime Regular</h2>
+          <ul>
+            
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+            </li>
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+            </li>
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/privacidade/">Privacidade</a>
+            </li>
+            
+            <li class="">
+              <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="sub-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="sub-footer-inner">
+          
+            <div class="social">
+  
+    <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/github.svg" title="Repositório no GitHub" alt="Repositório no GitHub" /></a>
+  
+    <a href="mailto:consultoria@carlosdelfino.eti.br" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/email.svg" title="Email de contato" alt="Email de contato" /></a>
+  
+    <a href="https://rapport.tec.br" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/website.svg" title="Rapport Tecnologia" alt="Rapport Tecnologia" /></a>
+  
+</div>
+
+          
+          
+          <div class="copyright">Free Jekyll theme by <a class="zerostatic" href="https://www.zerostatic.io">www.zerostatic.io</a></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="/calculadora-rtc-regime-regular-node/assets/js/scripts.js"></script>
+  
+    
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-21710445-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'UA-21710445-1');
+    </script>
+    
+
+  <div id="rtc-cookie-banner" class="rtc-cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>
+    Usamos cookies de análise (Google Analytics) e publicidade (Google AdSense)
+    para melhorar sua experiência. Veja nossa
+    <a href="/calculadora-rtc-regime-regular-node/privacidade/">Política de Privacidade</a>.
+  </p>
+  <div class="rtc-cookie-actions">
+    <button type="button" id="rtc-cookie-accept" class="rtc-cookie-btn rtc-cookie-btn--accept">Aceitar</button>
+    <button type="button" id="rtc-cookie-reject" class="rtc-cookie-btn rtc-cookie-btn--reject">Rejeitar</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'rtc-cookie-consent';
+    var banner = document.getElementById('rtc-cookie-banner');
+    if (!banner || localStorage.getItem(KEY)) return;
+    banner.hidden = false;
+    function choose(value) {
+      localStorage.setItem(KEY, value);
+      banner.hidden = true;
+    }
+    document.getElementById('rtc-cookie-accept').addEventListener('click', function () { choose('accepted'); });
+    document.getElementById('rtc-cookie-reject').addEventListener('click', function () { choose('rejected'); });
+  })();
+</script>
+
+</body>
+</html>

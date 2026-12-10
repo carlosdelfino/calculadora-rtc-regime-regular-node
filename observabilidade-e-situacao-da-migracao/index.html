@@ -1,0 +1,131 @@
+<p><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;height=200&amp;section=header&amp;text=Migracao%20RTC&amp;fontSize=36&amp;fontAlignY=35&amp;animation=twinkling" alt="header" /></p>
+
+<p><img src="https://visitor-badge.laobi.icu/badge?page_id=RapportTecnologia.AgenticSpace.rtc_observabilidade" alt="visitors" />
+<a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/License-CC_BY--SA_4.0-blue.svg" alt="License: CC BY-SA 4.0" /></a>
+<img src="https://img.shields.io/badge/Language-Portuguese-brightgreen.svg" alt="Language: Portuguese" />
+<img src="https://img.shields.io/badge/Status-Ongoing-yellow" alt="Status" />
+<a href="https://github.com/RapportTecnologia/AgenticSpace/issues"><img src="https://img.shields.io/github/issues/RapportTecnologia/AgenticSpace" alt="GitHub Issues" /></a></p>
+
+<h2 id="um-lote-inválido-não-precisa-apagar-todos-os-resultados">Um lote inválido não precisa apagar todos os resultados</h2>
+
+<p>O décimo primeiro pacote inicia o port do <code class="language-plaintext highlighter-rouge">ObservabilidadeService</code> Java. O novo <code class="language-plaintext highlighter-rouge">POST /calculadora/observabilidade/regime-geral</code> utiliza o motor fiscal já portado, mas isola falhas por item. O endpoint convencional continua interrompendo o cálculo no primeiro erro.</p>
+
+<p>A entrada é o mesmo documento da apuração geral. Experimente na aba <strong>Regime geral</strong>, em <strong>Executar lote misto</strong>, ou envie JSON com Content-Type application/json:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"municipio"</span><span class="p">:</span><span class="w"> </span><span class="mi">2611606</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"uf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PE"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tpDoc"</span><span class="p">:</span><span class="w"> </span><span class="mi">55</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"dhFatoGerador"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-15T10:00:00"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"itens"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="nl">"numero"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nl">"ncm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"04011010"</span><span class="p">,</span><span class="w"> </span><span class="nl">"cst"</span><span class="p">:</span><span class="w"> </span><span class="s2">"000"</span><span class="p">,</span><span class="w"> </span><span class="nl">"cClassTrib"</span><span class="p">:</span><span class="w"> </span><span class="s2">"000001"</span><span class="p">,</span><span class="w"> </span><span class="nl">"baseCalculo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100.00"</span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="nl">"numero"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"ncm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"04011010"</span><span class="p">,</span><span class="w"> </span><span class="nl">"cst"</span><span class="p">:</span><span class="w"> </span><span class="s2">"000"</span><span class="p">,</span><span class="w"> </span><span class="nl">"cClassTrib"</span><span class="p">:</span><span class="w"> </span><span class="s2">"999999"</span><span class="p">,</span><span class="w"> </span><span class="nl">"baseCalculo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100.00"</span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>O primeiro item recebe <code class="language-plaintext highlighter-rouge">CALCULADO</code>, com CBS de 0,90 e IBS de 0,10 sobre a base 100. O segundo recebe <code class="language-plaintext highlighter-rouge">INCONSISTENCIA_ENTRADA</code>, código <code class="language-plaintext highlighter-rouge">NOT_FOUND</code> e ponteiro <code class="language-plaintext highlighter-rouge">#/itens/1</code>. A resposta HTTP é 200: isso indica processamento do lote, não sucesso fiscal de todos os itens. O total inclui apenas o primeiro item. Se nenhum item for calculado, <code class="language-plaintext highlighter-rouge">total</code> será <code class="language-plaintext highlighter-rouge">null</code>.</p>
+
+<p>Os resultados são ordenados por <code class="language-plaintext highlighter-rouge">nObj</code>; os ponteiros preservam o índice da entrada. Alíquotas nominais identificam <code class="language-plaintext highlighter-rouge">CALCULO_SIMULADO</code>. Falhas técnicas recebem mensagem genérica e <code class="language-plaintext highlighter-rouge">CAL-999</code>, sem stack. Erros globais, como UF inválida, ainda interrompem a operação com status de erro.</p>
+
+<h2 id="onde-estamos">Onde estamos</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Família</th>
+      <th>Situação no Node</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Bases CBS/IBS e IS de mercadorias</td>
+      <td>Portadas, com aritmética decimal</td>
+    </tr>
+    <tr>
+      <td>Bases unificadas NF-e/NFC-e e NFS-e</td>
+      <td>Portadas, com exemplos e validação</td>
+    </tr>
+    <tr>
+      <td>Pedágio e rateio geográfico</td>
+      <td>Portados</td>
+    </tr>
+    <tr>
+      <td>Serviços auxiliares NFS-e</td>
+      <td>Portados</td>
+    </tr>
+    <tr>
+      <td>Dados abertos, NCM/NBS, CST e classificações</td>
+      <td>Consultas portadas com catálogo derivado do Flyway</td>
+    </tr>
+    <tr>
+      <td>Fundamentações, alíquotas por ente e demais auxiliares</td>
+      <td>Portados</td>
+    </tr>
+    <tr>
+      <td>Catálogo de erros, download e status de versão</td>
+      <td>Portados</td>
+    </tr>
+    <tr>
+      <td>Apuração final CBS/IBS/IS e memória</td>
+      <td>Implementadas; ainda precisam de mais vetores diferenciais fiscais</td>
+    </tr>
+    <tr>
+      <td>Observabilidade por item</td>
+      <td>Primeiro incremento entregue neste pacote</td>
+    </tr>
+    <tr>
+      <td>Geração e validação XML</td>
+      <td>Pendentes</td>
+    </tr>
+    <tr>
+      <td>Validação nativa em Vercel/Cloudflare</td>
+      <td>Pendente; contratos locais não substituem deploy real</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Não há percentual de conclusão confiável: contar endpoints não mede a complexidade nem comprova equivalência fiscal.</p>
+
+<h2 id="limites-e-próximos-passos">Limites e próximos passos</h2>
+
+<p>O isolamento e a totalização seguem o desenho do Java, mas ainda não há equivalência integral do coletor: o Node retorna o primeiro erro detectado por item e mantém seus códigos seguros existentes, em vez de mapear integralmente REG/CAL/VAL e acumular todas as violações Bean Validation. O paralelismo com virtual threads também não foi reproduzido; o núcleo atual é síncrono e independente do provedor.</p>
+
+<p>As prioridades seguintes são completar esse contrato de validação, ampliar os vetores diferenciais de compra governamental, diferimento e monofasia e portar XML com validação segura. A implementação permanece de homologação, não constitui certificação fiscal.</p>
+
+<h2 id="arquitetura-e-segurança">Arquitetura e segurança</h2>
+
+<p>O serviço existente é construído pela Factory; a aplicação Fetch escolhe o modo de processamento. Não há nova dependência, persistência de payload ou chamada externa. O limite de 64 KiB, erros globais estruturados, request ID e orientação <code class="language-plaintext highlighter-rouge">nest_step</code> permanecem. O evento de conclusão registra somente quantidade de itens e falhas. A API é pública, sem autenticação, utilizável por agentes de nível público e humanos. OpenAPI, Swagger e ReDoc compartilham o contrato atualizado.</p>
+
+<h2 id="evidências-de-validação">Evidências de validação</h2>
+
+<ul>
+  <li>Backend: <code class="language-plaintext highlighter-rouge">node --test --experimental-test-coverage</code>, 101 testes aprovados (98 anteriores + 3 cenários de observabilidade), incluindo sanitização de falhas técnicas e simulação.</li>
+  <li>Cliente: <code class="language-plaintext highlighter-rouge">npm test</code>, 14 testes aprovados, incluindo contrato de observabilidade e erros de transporte.</li>
+  <li>TypeScript e build: aprovados por <code class="language-plaintext highlighter-rouge">npm run test:e2e</code>.</li>
+  <li>E2E: 14 testes aprovados contra backend real após instalar o Chromium ausente na primeira tentativa.</li>
+  <li><code class="language-plaintext highlighter-rouge">calculo-tributos.js</code>: 73,26% de linhas e 59,44% de ramos; antes deste pacote, 72,98% de linhas registradas. O HTTP tem 100% de linhas. A cobertura ainda evidencia lacunas fiscais; não prova equivalência integral ao Java.</li>
+  <li>Logs revisados e teste de regressão verificando contagem de falhas sem código fiscal consultado.</li>
+  <li>Renderização Jekyll não concluída: <code class="language-plaintext highlighter-rouge">bundle exec jekyll build</code> encontrou launcher inválido e <code class="language-plaintext highlighter-rouge">ruby -S bundle exec jekyll build</code> não encontrou o executável Jekyll no bundle. Estrutura Markdown/frontmatter e link local do README conferidos; publicação visual ainda precisa ser validada no ambiente de documentação.</li>
+</ul>
+
+<h2 id="changelog">Changelog</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Entrega</th>
+      <th>Descrição</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-12-09</td>
+      <td>Pacote 11</td>
+      <td>Observabilidade incremental, exemplo de lote misto e balanço com pendências explícitas</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;height=100&amp;section=footer&amp;animation=twinkling" alt="footer" /></p>

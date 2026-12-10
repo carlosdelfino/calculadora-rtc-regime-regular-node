@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como colaborar, testar e usar a Calculadora RTC Node</title>
+  <meta name="description" content="Guia prático para usar a API e o frontend da calculadora RTC em Node.js, executar a suíte de testes e contribuir novos pacotes de migração a partir do projeto Java.">
+  <link rel="canonical" href="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/como-colaborar-testar-e-usar/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Calculadora RTC — Regime Regular">
+  <meta property="og:title" content="Como colaborar, testar e usar a Calculadora RTC Node">
+  <meta property="og:description" content="Guia prático para usar a API e o frontend da calculadora RTC em Node.js, executar a suíte de testes e contribuir novos pacotes de migração a partir do projeto Java.">
+  <meta property="og:type" content="article">
+  
+  <meta property="article:published_time" content="2026-11-29T10:00:00-03:00">
+  <meta property="article:modified_time" content="2026-11-29T10:00:00-03:00">
+  
+  <meta property="og:url" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/como-colaborar-testar-e-usar/">
+  
+  <meta property="og:image" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg">
+  
+  <meta name="twitter:title" content="Como colaborar, testar e usar a Calculadora RTC Node">
+  <meta name="twitter:description" content="Guia prático para usar a API e o frontend da calculadora RTC em Node.js, executar a suíte de testes e contribuir novos pacotes de migração a partir do projeto Java.">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/atom+xml" title="Artigos — Calculadora RTC" href="/calculadora-rtc-regime-regular-node/feed.xml">
+  <meta name="theme-color" content="#12304a">
+<meta name="google-site-verification" content="5zRTHm8LU2zXC-hlZtBJqy-wiASgu6ER5PbCu67hqcM">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1710447158146560" crossorigin="anonymous"></script>
+
+<link rel="icon" type="image/svg+xml" href="/calculadora-rtc-regime-regular-node/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/calculadora-rtc-regime-regular-node/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/calculadora-rtc-regime-regular-node/images/favicon-16x16.png">
+<link rel="shortcut icon" href="/calculadora-rtc-regime-regular-node/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/calculadora-rtc-regime-regular-node/images/apple-touch-icon.png">
+<link rel="manifest" href="/calculadora-rtc-regime-regular-node/site.webmanifest">
+
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Como colaborar, testar e usar a Calculadora RTC Node",
+  "description": "Guia prático para usar a API e o frontend da calculadora RTC em Node.js, executar a suíte de testes e contribuir novos pacotes de migração a partir do projeto Java.",
+  "url": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/como-colaborar-testar-e-usar/",
+  "mainEntityOfPage": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/como-colaborar-testar-e-usar/",
+  "datePublished": "2026-11-29T10:00:00-03:00",
+  "dateModified": "2026-11-29T10:00:00-03:00",
+  "inLanguage": "pt-BR",
+  "image": "https://carlosdelfino.eti.br/calculadora-rtc-regime-regular-node/images/illustrations/rtc-calculo.jpg",
+  "author": { "@type": "Person", "name": "Carlos Delfino" },
+  "publisher": { "@type": "Organization", "name": "Calculadora RTC — Regime Regular" },
+  "isAccessibleForFree": true
+}
+</script>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link href="/calculadora-rtc-regime-regular-node/assets/css/style.css" rel="stylesheet">
+  <link href="/calculadora-rtc-regime-regular-node/assets/css/rtc-visuals.css" rel="stylesheet">
+</head>
+<body class="page rtc-site page-article">
+  <div id="main-menu-mobile" class="main-menu-mobile">
+  
+  <ul>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+    </li>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+    </li>
+    
+    <li class="">
+      <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+    </li>
+    
+  </ul>
+</div>
+
+  <div id="wrapper" class="wrapper">
+    <div class='header'>
+  <div class="container">
+    <div class="logo">
+      <a href="/calculadora-rtc-regime-regular-node"><img width="244px" height="48px" alt="Calculadora RTC — Regime Regular" src="/calculadora-rtc-regime-regular-node/images/logo/logo.svg" /></a>
+    </div>
+    <div class="logo-mobile">
+      <a href="/calculadora-rtc-regime-regular-node"><img width="40px" height="40px" alt="Calculadora RTC — Regime Regular" src="/calculadora-rtc-regime-regular-node/images/logo/logo-mobile.svg" /></a>
+    </div>
+    <div id="main-menu" class="main-menu">
+  
+  <ul>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+    </li>
+    
+    <li class="">
+      <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+    </li>
+    
+    <li class="">
+      <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+    </li>
+    
+  </ul>
+</div>
+
+    <button id="toggle-main-menu-mobile" class="hamburger hamburger--slider" type="button" aria-label="Mobile Menu">
+  <span class="hamburger-box">
+    <span class="hamburger-inner"></span>
+  </span>
+</button>
+  </div>
+</div>
+
+    <main id="conteudo" class="container pb-6 pt-6 pt-md-8 pb-md-10">
+  <div class="row">
+    <article class="col-12 col-lg-9 rtc-article">
+      <nav class="rtc-breadcrumbs" aria-label="Navegação estrutural">
+        <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="/calculadora-rtc-regime-regular-node/artigos/">Artigos</a>
+      </nav>
+      <header class="rtc-article-header">
+        <p class="rtc-eyebrow">Colaboração e testes</p>
+        <h1 class="title">Como colaborar, testar e usar a Calculadora RTC Node</h1>
+        <p class="rtc-article-lead">Guia prático para usar a API e o frontend da calculadora RTC em Node.js, executar a suíte de testes e contribuir novos pacotes de migração a partir do projeto Java.</p>
+        <p class="rtc-article-meta">Por Carlos Delfino · Publicado em <time datetime="2026-11-29T10:00:00-03:00">29/11/2026</time></p>
+        <p class="rtc-article-meta">Legislação e fontes conferidas em <time datetime="2026-11-29">29/11/2026</time>.</p>
+      </header>
+      <div class="content rtc-article-content"><p><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;height=200&amp;section=header&amp;text=Como%20Colaborar&amp;fontSize=36&amp;fontAlignY=35&amp;animation=twinkling" alt="header" /></p>
+
+<p><img src="https://visitor-badge.laobi.icu/badge?page_id=RapportTecnologia.AgenticSpace.rtc_como-colaborar-testar-e-usar" alt="visitors" />
+<a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/License-CC_BY--SA_4.0-blue.svg" alt="License: CC BY-SA 4.0" /></a>
+<img src="https://img.shields.io/badge/Language-Portuguese-brightgreen.svg" alt="Language: Portuguese" />
+<img src="https://img.shields.io/badge/Status-Ongoing-yellow" alt="Status" />
+<a href="https://github.com/RapportTecnologia/AgenticSpace/issues"><img src="https://img.shields.io/github/issues/RapportTecnologia/AgenticSpace" alt="GitHub Issues" /></a></p>
+
+<p>Este guia explica como <strong>usar</strong> a calculadora RTC em Node.js, como <strong>testar</strong> o
+que já foi portado e como <strong>colaborar</strong> com novos pacotes de migração a partir
+do projeto Java da Receita Federal/SERPRO. O port é incremental e de
+homologação: cada pacote preserva as regras fiscais do Java no trecho migrado,
+sem alegar paridade integral.</p>
+
+<details class="rtc-article-toc">
+  <summary>Neste artigo</summary>
+
+<ul id="markdown-toc">
+  <li><a href="#visão-geral-do-monorepo" id="markdown-toc-visão-geral-do-monorepo">Visão geral do monorepo</a>    <ul>
+      <li><a href="#requisitos-de-ambiente" id="markdown-toc-requisitos-de-ambiente">Requisitos de ambiente</a></li>
+    </ul>
+  </li>
+  <li><a href="#como-usar" id="markdown-toc-como-usar">Como usar</a>    <ul>
+      <li><a href="#instalação-e-execução" id="markdown-toc-instalação-e-execução">Instalação e execução</a></li>
+      <li><a href="#endpoints-disponíveis" id="markdown-toc-endpoints-disponíveis">Endpoints disponíveis</a></li>
+      <li><a href="#frontend-de-exemplos" id="markdown-toc-frontend-de-exemplos">Frontend de exemplos</a></li>
+    </ul>
+  </li>
+  <li><a href="#como-testar" id="markdown-toc-como-testar">Como testar</a></li>
+  <li><a href="#como-colaborar" id="markdown-toc-como-colaborar">Como colaborar</a>    <ul>
+      <li><a href="#fluxo-por-pacote-obrigatório" id="markdown-toc-fluxo-por-pacote-obrigatório">Fluxo por pacote (obrigatório)</a></li>
+      <li><a href="#convenções-de-código" id="markdown-toc-convenções-de-código">Convenções de código</a></li>
+      <li><a href="#catálogos-versionados" id="markdown-toc-catálogos-versionados">Catálogos versionados</a></li>
+    </ul>
+  </li>
+  <li><a href="#limites-conhecidos" id="markdown-toc-limites-conhecidos">Limites conhecidos</a></li>
+  <li><a href="#changelog" id="markdown-toc-changelog">Changelog</a></li>
+</ul>
+
+</details>
+
+<h2 id="visão-geral-do-monorepo">Visão geral do monorepo</h2>
+
+<p>O repositório raiz
+<a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">calculadora-rtc-regime-regular-node</a>
+reúne dois submódulos Git independentes — não há workspace npm:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Pasta</th>
+      <th>Repositório</th>
+      <th>Conteúdo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">backend/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">calculadora-rtc-regime-regular-node-backend</code></td>
+      <td>API Fetch (Request → Response), domínio fiscal, adaptadores Node, Vercel e Cloudflare Workers</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">frontend/</code></td>
+      <td><code class="language-plaintext highlighter-rouge">calculadora-rtc-regime-regular-node-frontend</code></td>
+      <td>Exemplos React 19 + TypeScript + Vite; o build é depositado em <code class="language-plaintext highlighter-rouge">backend/public/</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>O <code class="language-plaintext highlighter-rouge">REQUIREMENTS.md</code> na raiz é a fonte de verdade dos requisitos (RTC-001 em
+diante) e registra os critérios e evidências de cada pacote.</p>
+
+<h3 id="requisitos-de-ambiente">Requisitos de ambiente</h3>
+
+<ul>
+  <li><strong>Node.js 22</strong> (o <code class="language-plaintext highlighter-rouge">.nvmrc</code> fixa a versão; <code class="language-plaintext highlighter-rouge">nvm use</code> resolve);</li>
+  <li>npm para instalar dependências de cada módulo;</li>
+  <li>navegador Chromium do Playwright apenas para os testes E2E.</li>
+</ul>
+
+<h2 id="como-usar">Como usar</h2>
+
+<h3 id="instalação-e-execução">Instalação e execução</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone <span class="nt">--recurse-submodules</span> https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node.git
+<span class="nb">cd </span>calculadora-rtc-regime-regular-node
+npm <span class="nt">--prefix</span> backend ci
+npm <span class="nt">--prefix</span> frontend ci
+npm run build   <span class="c"># gera o frontend em backend/public/</span>
+npm start       <span class="c"># backend na porta 3000</span>
+</code></pre></div></div>
+
+<p>A aplicação fica em <code class="language-plaintext highlighter-rouge">http://127.0.0.1:3000</code> e a API e o frontend são servidos
+pela mesma origem — não há CORS. <code class="language-plaintext highlighter-rouge">HOST</code> e <code class="language-plaintext highlighter-rouge">PORT</code> configuram a escuta.</p>
+
+<h3 id="endpoints-disponíveis">Endpoints disponíveis</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operação</th>
+      <th>O que calcula</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/cbs-ibs-mercadorias</code></td>
+      <td>Base de cálculo de mercadorias CBS/IBS</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/is-mercadorias</code></td>
+      <td>Base de cálculo do Imposto Seletivo</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/base-calculo-unificada</code></td>
+      <td>Bases RG, IS e SN (NF-e/NFC-e)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/base-calculo/base-calculo-unificada-nfse</code></td>
+      <td>Bases RG e SN (NFS-e, Simples Nacional, ajustes, locação)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST /calculadora/pedagio</code></td>
+      <td>Rateio de CBS/IBS por trechos geográficos</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET /health</code></td>
+      <td>Saúde do serviço</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET /openapi.json</code>, <code class="language-plaintext highlighter-rouge">/swagger</code>, <code class="language-plaintext highlighter-rouge">/redoc</code></td>
+      <td>Contrato e documentação interativa</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Exemplo rápido:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-s</span> http://127.0.0.1:3000/calculadora/base-calculo/cbs-ibs-mercadorias <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'content-type: application/json'</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"anoFatoGerador":2026,"valorBem":"105.00"}'</span>
+<span class="c"># {"baseCalculo":"105.00","nest_step":"Consulte as regras fiscais antes de utilizar a base; ..."}</span>
+</code></pre></div></div>
+
+<p>Todos os endpoints são públicos (sem autenticação) e toda resposta — sucesso ou
+erro — traz <code class="language-plaintext highlighter-rouge">nest_step</code>, um texto de orientação para o próximo passo do agente
+ou do usuário. Erros seguem o formato <code class="language-plaintext highlighter-rouge">error.code</code>, <code class="language-plaintext highlighter-rouge">error.message</code> e
+<code class="language-plaintext highlighter-rouge">error.details</code>, sem stack traces. Strings decimais preservam precisão; números
+JSON simples também são aceitos nos campos monetários.</p>
+
+<h3 id="frontend-de-exemplos">Frontend de exemplos</h3>
+
+<p>A página inicial oferece abas para cada cálculo portado, com cenários
+restauráveis, resultado, avisos/erros de negócio e o JSON do contrato. O
+frontend não executa regras fiscais: tudo é delegado à API.</p>
+
+<h2 id="como-testar">Como testar</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Comando</th>
+      <th>Escopo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">npm --prefix backend test</code></td>
+      <td>Suíte do domínio e dos contratos HTTP/adaptadores (45 testes)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">npm --prefix backend run test:coverage</code></td>
+      <td>Cobertura nativa do Node, com relatório por módulo</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">npm --prefix frontend test</code></td>
+      <td>Testes do cliente tipado com transporte injetável</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">npm --prefix frontend run build</code></td>
+      <td>TypeScript + Vite, gerando <code class="language-plaintext highlighter-rouge">backend/public/</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">npm --prefix frontend exec -- playwright install chromium</code></td>
+      <td>Instala o navegador do E2E (uma vez)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">npm --prefix frontend run test:e2e</code></td>
+      <td>Playwright contra o backend real na porta 3107</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">npm audit</code> em cada módulo</td>
+      <td>Auditoria de vulnerabilidades</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>O E2E sobe um backend real e exercita cálculos, rejeições fiscais, fallback SPA,
+isolamento da API e viewport móvel — sem rede externa nem API simulada. Se o
+Chrome do sistema estiver instalado, <code class="language-plaintext highlighter-rouge">PLAYWRIGHT_CHANNEL=chrome</code> dispensa o
+download do Chromium.</p>
+
+<p>Os testes registram os IDs de requisito no nome (ex.: <code class="language-plaintext highlighter-rouge">RTC-019</code>). Vetores de
+cálculo são transcritos dos testes Java; a suíte Java em si não é executada
+pelo Node. Ao relatar resultados, inclua os comandos e saídas — a regra PDCL
+(Plan, Do, Check Logs) exige evidências antes de considerar o trabalho concluído.</p>
+
+<h2 id="como-colaborar">Como colaborar</h2>
+
+<h3 id="fluxo-por-pacote-obrigatório">Fluxo por pacote (obrigatório)</h3>
+
+<ol>
+  <li><strong>Abra uma issue</strong> descrevendo o que será implementado e o problema
+relacionado — uma por repositório tocado (backend, frontend e raiz quando
+integrar os gitlinks). Este passo vem antes de qualquer alteração.</li>
+  <li><strong>Escolha a próxima fatia</strong> no projeto Java: prefira serviços autossuficientes
+e estude DTOs, enums, serviço e testes de integração como vetores.</li>
+  <li><strong>Implemente no backend primeiro</strong>: domínio determinístico sem dependência de
+provedor, composto pela <code class="language-plaintext highlighter-rouge">ServiceFactory</code>, seguido do contrato Fetch e do
+OpenAPI.</li>
+  <li><strong>Amplie o frontend</strong>: cliente tipado e componente de exemplo, sem fórmulas
+fiscais no navegador.</li>
+  <li><strong>Valide</strong> com a suíte completa da seção anterior, revisando os logs.</li>
+  <li><strong>Atualize a documentação</strong>: READMEs dos módulos tocados, <code class="language-plaintext highlighter-rouge">REQUIREMENTS.md</code>
+da raiz (critérios, evidências, changelog) e OpenAPI.</li>
+  <li><strong>Commite e publique na ordem</strong> backend → frontend → raiz, referenciando a
+issue (<code class="language-plaintext highlighter-rouge">refs #N</code>), <strong>comente na issue</strong> o que foi feito e por quê, e <strong>feche-a</strong>.</li>
+</ol>
+
+<h3 id="convenções-de-código">Convenções de código</h3>
+
+<ul>
+  <li>Todo arquivo-fonte carrega docblock com <code class="language-plaintext highlighter-rouge">Author</code>, <code class="language-plaintext highlighter-rouge">Email</code> e <code class="language-plaintext highlighter-rouge">WhatsApp</code>
+(ver <code class="language-plaintext highlighter-rouge">documentation-code</code> nas regras <code class="language-plaintext highlighter-rouge">.devin/rules/</code>).</li>
+  <li>Serviços são instanciados via Factory; o domínio não importa APIs de Node nem
+de provedor — portabilidade para Vercel/Workers vem dos adaptadores.</li>
+  <li>Aritmética fiscal é exata (BigInt escalado em <code class="language-plaintext highlighter-rouge">fiscal-decimal.js</code>); publicação
+HALF_EVEN uma única vez, na casa do leiaute.</li>
+  <li>Logs estruturados sem valores fiscais, segredos ou payloads privados.</li>
+  <li>Erros seguros: nada de stack, segredos ou detalhes exploráveis nas respostas.</li>
+  <li>Não versione <code class="language-plaintext highlighter-rouge">node_modules</code>, <code class="language-plaintext highlighter-rouge">backend/public/</code>, cobertura nem artefatos gerados.</li>
+  <li>Arquivos Markdown levam cabeçalho/badges/rodapé capsule-render (ver
+<code class="language-plaintext highlighter-rouge">documentation</code> nas regras).</li>
+</ul>
+
+<h3 id="catálogos-versionados">Catálogos versionados</h3>
+
+<p>Algumas regras Java consultam banco de dados. Quando a fonte oficial está nas
+migrações Flyway do projeto original, o catálogo é extraído para <code class="language-plaintext highlighter-rouge">src/data/</code>
+como dado versionado — foi o caso das localidades IBGE e das alíquotas de
+referência do pedágio (vigência 2026). Novos catálogos devem registrar a
+origem exata no cabeçalho do arquivo.</p>
+
+<h2 id="limites-conhecidos">Limites conhecidos</h2>
+
+<ul>
+  <li>O port é parcial: apuração final de IBS/CBS/IS, tabelas fiscais completas,
+XML e dados abertos ainda não foram migrados.</li>
+  <li>O catálogo de alíquotas vigente cobre somente 2026, como no banco de testes.</li>
+  <li>Vercel e Cloudflare possuem testes locais de contrato; não houve deploy nem
+validação nos runtimes nativos.</li>
+  <li>Não use esta versão para validação fiscal definitiva nem como substituta do
+projeto Java oficial.</li>
+</ul>
+
+<h2 id="changelog">Changelog</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Versão</th>
+      <th>Descrição</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-11-29</td>
+      <td>0.1.0</td>
+      <td>Guia inicial de uso, testes e colaboração</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;height=100&amp;section=footer&amp;animation=twinkling" alt="footer" /></p>
+</div>
+      <aside class="rtc-related" aria-labelledby="continue-lendo">
+        <h2 id="continue-lendo">Continue lendo</h2>
+        <ul>
+          
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/observabilidade-e-situacao-da-migracao/">Java para Node.js: observabilidade por item e balanço da migração</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/historia-da-reforma-tributaria-do-consumo/">História da Reforma Tributária do Consumo</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/ibs-como-aplicar/">IBS: como aplicar</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/cbs-como-aplicar/">CBS: como aplicar</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/imposto-seletivo-como-aplicar/">Imposto Seletivo: como aplicar</a></li>
+            
+          
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/o-que-ja-foi-portado/">O que já foi portado do Java para o Node.js — mapa e exemplos</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/migracao-java-node-nove-pacotes/">Migração Java → Node.js: nove pacotes portados, o que já funciona</a></li>
+            
+          
+            
+            <li><a href="/calculadora-rtc-regime-regular-node/como-emitir-nfse-simples-nacional/">Simples Nacional: como emitir nota de serviço no Emissor Nacional</a></li>
+            
+          
+        </ul>
+        <a href="/calculadora-rtc-regime-regular-node/artigos/">Ver todos os artigos</a>
+      </aside>
+    </article>
+  </div>
+</main>
+
+  </div>
+  <div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="footer-inner">
+          <h2 class="footer-title">Calculadora RTC — Regime Regular</h2>
+          <ul>
+            
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/">Início</a>
+            </li>
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/artigos/">Blog</a>
+            </li>
+            
+            <li class="">
+              <a href="/calculadora-rtc-regime-regular-node/privacidade/">Privacidade</a>
+            </li>
+            
+            <li class="">
+              <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node">Repositório</a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="sub-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="sub-footer-inner">
+          
+            <div class="social">
+  
+    <a href="https://github.com/carlosdelfino/calculadora-rtc-regime-regular-node" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/github.svg" title="Repositório no GitHub" alt="Repositório no GitHub" /></a>
+  
+    <a href="mailto:consultoria@carlosdelfino.eti.br" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/email.svg" title="Email de contato" alt="Email de contato" /></a>
+  
+    <a href="https://rapport.tec.br" target="blank"><img src="/calculadora-rtc-regime-regular-node/images/social/website.svg" title="Rapport Tecnologia" alt="Rapport Tecnologia" /></a>
+  
+</div>
+
+          
+          
+          <div class="copyright">Free Jekyll theme by <a class="zerostatic" href="https://www.zerostatic.io">www.zerostatic.io</a></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="/calculadora-rtc-regime-regular-node/assets/js/scripts.js"></script>
+  
+    
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-21710445-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'UA-21710445-1');
+    </script>
+    
+
+  <div id="rtc-cookie-banner" class="rtc-cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>
+    Usamos cookies de análise (Google Analytics) e publicidade (Google AdSense)
+    para melhorar sua experiência. Veja nossa
+    <a href="/calculadora-rtc-regime-regular-node/privacidade/">Política de Privacidade</a>.
+  </p>
+  <div class="rtc-cookie-actions">
+    <button type="button" id="rtc-cookie-accept" class="rtc-cookie-btn rtc-cookie-btn--accept">Aceitar</button>
+    <button type="button" id="rtc-cookie-reject" class="rtc-cookie-btn rtc-cookie-btn--reject">Rejeitar</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'rtc-cookie-consent';
+    var banner = document.getElementById('rtc-cookie-banner');
+    if (!banner || localStorage.getItem(KEY)) return;
+    banner.hidden = false;
+    function choose(value) {
+      localStorage.setItem(KEY, value);
+      banner.hidden = true;
+    }
+    document.getElementById('rtc-cookie-accept').addEventListener('click', function () { choose('accepted'); });
+    document.getElementById('rtc-cookie-reject').addEventListener('click', function () { choose('rejected'); });
+  })();
+</script>
+
+</body>
+</html>
