@@ -23,6 +23,12 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 - Limite explícito: sem paridade integral de códigos REG/CAL/VAL, sem acumulação de todas as violações por item e sem reprodução do paralelismo Java. Falhas técnicas não expõem mensagens internas. Reutiliza serviço criado pela Factory, Fetch e o limite HTTP de 64 KiB.
 - Evidências: `cd backend && node --test --experimental-test-coverage`: **101/101**; `cd frontend && npm test`: **14/14**; `npm run test:e2e`: **14/14**, TypeScript e build aprovados. Cobertura do motor: 73,26% de linhas (72,98% registrados antes), 59,44% de ramos; HTTP: 100% de linhas. E2E inicialmente bloqueado por Chromium ausente e repetido após instalação. Logs revisados e contagens verificadas por teste. Renderização Jekyll pendente por executável indisponível no bundle; detalhes no artigo.
 
+## Pacote 12 — validação estrutural VAL acumulada (2026-12-13)
+
+- **RTC-037:** como integrador, quero as violações estruturais do Java acumuladas por item com códigos VAL. Aceitação: validador equivalente a Bean Validation de OperacaoInput/ItemOperacaoInput (NotNull, Pattern dígitos, Size, Min/Max, PositiveOrZero, Digits, NotEmpty, sub-objetos impostoSeletivo/tributacaoRegular/aliquotasNominais/gComponentesBC/gCompraGov); erros globais id/versao/municipio/itens → 422; violações por item → INCONSISTENCIA_ENTRADA sem tentar cálculo; ponteiros `#/itens/{i}/{campo}`. Evidência: `backend/test/calculo-tributos.test.js` (`validacao-estrutural.js`).
+- **RTC-038:** como usuário, quero um exemplo mostrando várias violações acumuladas em um mesmo item. Aceitação: lote misto na aba Regime geral exibe item com VAL-004/VAL-009/VAL-013 e ponteiros. Evidência: E2E `calculadora.spec.ts`.
+- Limite: validação estrutural exigida apenas no modo observabilidade (como o fluxo do ObservabilidadeService); o endpoint convencional mantém os erros atuais. Erros de negócio por item ainda usam códigos do port Node, sem equivalência integral ao ProblemType (REG/CAL).
+
 ## Histórias e critérios de aceitação
 
 | ID | História / requisito | Aceitação e evidência automatizada |
