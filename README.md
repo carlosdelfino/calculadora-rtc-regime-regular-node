@@ -22,7 +22,7 @@ do Brasil.
 
 `POST /calculadora/observabilidade/regime-geral` recebe o mesmo documento da apuração convencional, preserva sucessos de um lote misto e totaliza somente os itens calculados. Na aba **Regime geral**, use **Executar lote misto** para experimentar. Erros globais continuam interrompendo o lote. Contrato público, sem autenticação; implementação de homologação.
 
-Este é um port incremental: a acumulação de múltiplas violações por item e a equivalência dos códigos REG/CAL/VAL ainda estão pendentes, assim como geração/validação XML e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
+Os pacotes 12/13 acrescentam acumulação estrutural VAL e códigos REG-001 a REG-006 com títulos do catálogo Java. O lote misto do frontend demonstra sucesso, classificação/CST inexistentes, NCM/NBS simultâneos e violações VAL. Permanecem pendentes os demais códigos REG/CAL, múltiplos erros de negócio por item, ponteiros de negócio específicos, geração/validação XML e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
 
 ## O que é a Reforma Tributária do Consumo
 
