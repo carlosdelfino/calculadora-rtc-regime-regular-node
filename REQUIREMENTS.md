@@ -29,6 +29,13 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 - **RTC-038:** como usuário, quero um exemplo mostrando várias violações acumuladas em um mesmo item. Aceitação: lote misto na aba Regime geral exibe item com VAL-004/VAL-009/VAL-013 e ponteiros. Evidência: E2E `calculadora.spec.ts`.
 - Limite: validação estrutural exigida apenas no modo observabilidade (como o fluxo do ObservabilidadeService); o endpoint convencional mantém os erros atuais. Erros de negócio por item ainda usam códigos do port Node, sem equivalência integral ao ProblemType (REG/CAL).
 
+## Pacote 13 — erros de classificação catalogados
+
+- **RTC-039:** no modo observabilidade, mapear explicitamente as regras de nomenclatura/CST/classificação para REG-001 a REG-006 e títulos do catálogo ProblemType Java, sem classificar pelo texto da mensagem. Preservar isolamento, totais parciais, sanitização técnica e contrato HTTP convencional. Evidência: `backend/test/calculo-tributos.test.js`, seis vetores de erro e regressão HTTP 404/NOT_FOUND.
+- **RTC-040:** o lote misto demonstra sucesso, VAL e REG-001/004/005. Evidência: `frontend/e2e/calculadora.spec.ts`.
+- Limites: demais REG/CAL pendentes; erros de negócio apontam para o item original, não há paridade de ponteiros específicos de campos Java nem acumulação de múltiplos erros de negócio.
+- Evidências (Node 22): `backend: node --test --experimental-test-coverage` → 104/104; `frontend: npm test` → 14/14; `npm run test:e2e` → 14/14, incluindo TypeScript/build em `backend/public`. Cobertura do motor: 73,70% linhas / 60,34% ramos (registro anterior ao pacote 12: 73,26% / 59,44%; sem baseline isolado do pacote 12). Logs revisados: metadados, códigos e contagens, sem payload fiscal. E2E repetido após instalar Chromium ausente; `git diff --check` aprovado nos três repositórios.
+
 ## Histórias e critérios de aceitação
 
 | ID | História / requisito | Aceitação e evidência automatizada |
