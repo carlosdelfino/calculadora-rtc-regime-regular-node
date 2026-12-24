@@ -33,7 +33,12 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 
 - **RTC-039:** no modo observabilidade, mapear explicitamente as regras de nomenclatura/CST/classificação para REG-001 a REG-006 e títulos do catálogo ProblemType Java, sem classificar pelo texto da mensagem. Preservar isolamento, totais parciais, sanitização técnica e contrato HTTP convencional. Evidência: `backend/test/calculo-tributos.test.js`, seis vetores de erro e regressão HTTP 404/NOT_FOUND.
 - **RTC-040:** o lote misto demonstra sucesso, VAL e REG-001/004/005. Evidência: `frontend/e2e/calculadora.spec.ts`.
-- Limites: demais REG/CAL pendentes; erros de negócio apontam para o item original, não há paridade de ponteiros específicos de campos Java nem acumulação de múltiplos erros de negócio.
+- Limites: acumulação de múltiplos erros de negócio por item pendente; códigos ainda não alcançados pelo motor (REG-007, REG-014, REG-017, REG-022 a REG-024, REG-031 e demais CAL) permanecem pendentes.
+
+### Pacote 14 — códigos de negócio REG/CAL e ponteiros por campo
+
+- **RTC-041:** no modo observabilidade, erros de negócio usam os códigos e títulos de ProblemType Java já alcançados pelo motor (REG-008 a REG-013, REG-015/016, REG-018 a REG-021, REG-025 a REG-030, REG-032 a REG-038, CAL-001/CAL-003/CAL-010) e o pointer adota o campoDefault Java (ex.: `#/itens/1/baseCalculo`, `#/itens/0/impostoSeletivo`), preservando isolamento por item, totais parciais, sanitização técnica e o contrato convencional. Evidência: `backend/test/calculo-tributos.test.js` (RTC-041).
+- **RTC-042:** o lote misto do frontend demonstra também base de cálculo ausente (REG-025) com ponteiro por campo. Evidência: `frontend/e2e/calculadora.spec.ts`.
 - Evidências (Node 22): `backend: node --test --experimental-test-coverage` → 104/104; `frontend: npm test` → 14/14; `npm run test:e2e` → 14/14, incluindo TypeScript/build em `backend/public`. Cobertura do motor: 73,70% linhas / 60,34% ramos (registro anterior ao pacote 12: 73,26% / 59,44%; sem baseline isolado do pacote 12). Logs revisados: metadados, códigos e contagens, sem payload fiscal. E2E repetido após instalar Chromium ausente; `git diff --check` aprovado nos três repositórios.
 
 ## Histórias e critérios de aceitação

@@ -24,6 +24,13 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Décimo quarto pacote de migração: paridade incremental dos códigos de erro
+  de negócio na observabilidade — REG-008 a REG-013, REG-015/016, REG-018 a
+  REG-021, REG-025 a REG-030, REG-032 a REG-038 e CAL-001/CAL-003/CAL-010, com
+  ponteiros por campo conforme o `campoDefault` de `ProblemType` Java; lote
+  misto do frontend ganha item com base de cálculo ausente (REG-025);
+  correção do resolvedor de alíquota ad valorem do IS (era passado como
+  array); RTC-041 e RTC-042 validados.
 - Nono pacote de migração: serviços operacionais — catálogo de erros
   (`GET /calculadora/observabilidade/erros`, enums `ProblemType` e
   `CodigoValidacao`), URL de download por plataforma
