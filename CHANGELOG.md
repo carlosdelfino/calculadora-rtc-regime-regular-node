@@ -24,6 +24,12 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Décimo sexto pacote de migração: formato `ErroDetalhe` no transporte de
+  observabilidade — erros globais de validação (VAL) e de negócio (ex.:
+  REG-018/019) interrompem com HTTP 422 e corpo `{ errors: [...] }` (`type`
+  apontando `{origem}/calculadora/observabilidade/erros?codigo={code}`,
+  `pointer` por campo); erros por item ganham `type`; frontend demonstra
+  erro global via botão dedicado; RTC-045 e RTC-046 validados.
 - Décimo quinto pacote de migração: `estadoItem` derivado da categoria do erro conforme `ProblemType`/`EstadoItemEnum` Java (REG/VAL → `INCONSISTENCIA_ENTRADA`, `CAL-007` → `NAO_IMPLEMENTADO`, demais `CAL`/`CAL-999` → `FALHA_TECNICA`); novos códigos REG-014 e REG-022 e fallbacks REG-023/REG-024; lote misto do frontend com tributação regular indevida; RTC-043 e RTC-044 validados.
 - Décimo quarto pacote de migração: paridade incremental dos códigos de erro
   de negócio na observabilidade — REG-008 a REG-013, REG-015/016, REG-018 a
