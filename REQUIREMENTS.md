@@ -33,7 +33,12 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 
 - **RTC-039:** no modo observabilidade, mapear explicitamente as regras de nomenclatura/CST/classificação para REG-001 a REG-006 e títulos do catálogo ProblemType Java, sem classificar pelo texto da mensagem. Preservar isolamento, totais parciais, sanitização técnica e contrato HTTP convencional. Evidência: `backend/test/calculo-tributos.test.js`, seis vetores de erro e regressão HTTP 404/NOT_FOUND.
 - **RTC-040:** o lote misto demonstra sucesso, VAL e REG-001/004/005. Evidência: `frontend/e2e/calculadora.spec.ts`.
-- Limites: acumulação de múltiplos erros de negócio por item pendente; códigos ainda não alcançados pelo motor (REG-007, REG-014, REG-017, REG-022 a REG-024, REG-031 e demais CAL) permanecem pendentes.
+- Limites: acumulação de múltiplos erros de negócio por item pendente; códigos ainda não alcançados pelo motor (REG-007, REG-017, REG-031 e demais CAL) permanecem pendentes.
+
+### Pacote 15 — estados por categoria e códigos restantes
+
+- **RTC-043:** no modo observabilidade, `estadoItem` deriva da categoria do erro conforme `ProblemType`/`EstadoItemEnum` Java: REG/VAL viram `INCONSISTENCIA_ENTRADA`, `CAL-007` vira `NAO_IMPLEMENTADO` e demais `CAL-*`/erros inesperados viram `FALHA_TECNICA`; erros de negócio sem marcador específico recebem REG-023 e `INVALID_FIELD` por item recebe REG-024 como fallback. Cobertos ainda REG-014 (IS informado indevidamente) e REG-022 (tributação regular indevida). Evidência: `backend/test/calculo-tributos.test.js` (RTC-043).
+- **RTC-044:** o lote misto do frontend demonstra também tributação regular indevida (REG-022) com ponteiro `#/itens/6/tributacaoRegular`. Evidência: `frontend/e2e/calculadora.spec.ts`.
 
 ### Pacote 14 — códigos de negócio REG/CAL e ponteiros por campo
 

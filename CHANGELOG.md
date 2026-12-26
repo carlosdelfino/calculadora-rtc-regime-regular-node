@@ -24,6 +24,7 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Décimo quinto pacote de migração: `estadoItem` derivado da categoria do erro conforme `ProblemType`/`EstadoItemEnum` Java (REG/VAL → `INCONSISTENCIA_ENTRADA`, `CAL-007` → `NAO_IMPLEMENTADO`, demais `CAL`/`CAL-999` → `FALHA_TECNICA`); novos códigos REG-014 e REG-022 e fallbacks REG-023/REG-024; lote misto do frontend com tributação regular indevida; RTC-043 e RTC-044 validados.
 - Décimo quarto pacote de migração: paridade incremental dos códigos de erro
   de negócio na observabilidade — REG-008 a REG-013, REG-015/016, REG-018 a
   REG-021, REG-025 a REG-030, REG-032 a REG-038 e CAL-001/CAL-003/CAL-010, com
