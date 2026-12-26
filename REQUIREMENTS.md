@@ -46,6 +46,12 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 - **RTC-042:** o lote misto do frontend demonstra também base de cálculo ausente (REG-025) com ponteiro por campo. Evidência: `frontend/e2e/calculadora.spec.ts`.
 - Evidências (Node 22): `backend: node --test --experimental-test-coverage` → 104/104; `frontend: npm test` → 14/14; `npm run test:e2e` → 14/14, incluindo TypeScript/build em `backend/public`. Cobertura do motor: 73,70% linhas / 60,34% ramos (registro anterior ao pacote 12: 73,26% / 59,44%; sem baseline isolado do pacote 12). Logs revisados: metadados, códigos e contagens, sem payload fiscal. E2E repetido após instalar Chromium ausente; `git diff --check` aprovado nos três repositórios.
 
+### Pacote 16 — formato ErroDetalhe e erros globais de observabilidade
+
+- **RTC-045:** no modo observabilidade, erros globais de validação (VAL) e de negócio (ex.: REG-018/019) interrompem a operação com HTTP 422 e corpo `{ errors: [...] }` no leiaute ErroDetalhe do Java (`type`, `title`, `code`, `pointer`, `detail`); `type` aponta `{origem}/calculadora/observabilidade/erros?codigo={code}` e `pointer` usa `#/{campo}`. Erros por item também carregam `type` no transporte HTTP; o endpoint convencional preserva o formato de erro genérico. Evidência: `backend/test/calculo-tributos.test.js` (RTC-045).
+- **RTC-046:** o frontend demonstra erro global (município incompatível) via botão "Executar com erro global", exibindo a lista errors[] com código, detalhe e ponteiro. Evidência: `frontend/e2e/calculadora.spec.ts` (RTC-046).
+- Evidências (Node 22): `backend: node --test` → 107/107; `frontend: npm test` → 14/14; `npm run build`/typecheck aprovados; `npm run test:e2e` → 15/15. Logs revisados: metadados e status HTTP, sem payload fiscal.
+
 ## Histórias e critérios de aceitação
 
 | ID | História / requisito | Aceitação e evidência automatizada |
