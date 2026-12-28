@@ -52,6 +52,12 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 - **RTC-046:** o frontend demonstra erro global (município incompatível) via botão "Executar com erro global", exibindo a lista errors[] com código, detalhe e ponteiro. Evidência: `frontend/e2e/calculadora.spec.ts` (RTC-046).
 - Evidências (Node 22): `backend: node --test` → 107/107; `frontend: npm test` → 14/14; `npm run build`/typecheck aprovados; `npm run test:e2e` → 15/15. Logs revisados: metadados e status HTTP, sem payload fiscal.
 
+### Pacote 17 — listagens de tipos de documento XML
+
+- **RTC-047:** como integrador, quero as listas de tipos de documento XML por operação do XMLController Java. Aceitação: `GET /calculadora/xml/generate` retorna os 7 tipos geráveis (nfe, nfce, cte, cte-simplificado, bpe, bpe-tm, nf3e) e `GET /calculadora/xml/validate` os 8 validáveis (inclui nfse), no formato TipoDocumentoDTO; POST de geração/validação XML retorna 405 documentando a pendência de porte. Evidência: `backend/test/servicos-operacionais.test.js` (RTC-047), `TiposXmlService` em `servicos-operacionais.js`.
+- **RTC-048:** a aba Operacional lista os tipos por operação (geração/validação) via cliente tipado `listarTiposXml`. Evidência: `frontend/e2e/calculadora.spec.ts` (RTC-048).
+- Evidências (Node 22): `backend: node --test` → 108/108; `frontend: npm test` → 14/14; build/typecheck aprovados; `npm run test:e2e` → 16/16.
+
 ## Histórias e critérios de aceitação
 
 | ID | História / requisito | Aceitação e evidência automatizada |
