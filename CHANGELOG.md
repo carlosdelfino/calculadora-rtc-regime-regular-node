@@ -24,6 +24,12 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Décimo sétimo pacote de migração: listagens de tipos de documento XML do
+  `XMLController` Java — `GET /calculadora/xml/generate` (7 tipos geráveis) e
+  `GET /calculadora/xml/validate` (8 validáveis, inclui nfse) via
+  `TiposXmlService`; POST de geração/validação XSD documentado como pendente
+  (405); aba Operacional com os dois cenários e cliente `listarTiposXml`;
+  RTC-047 e RTC-048 validados.
 - Décimo sexto pacote de migração: formato `ErroDetalhe` no transporte de
   observabilidade — erros globais de validação (VAL) e de negócio (ex.:
   REG-018/019) interrompem com HTTP 422 e corpo `{ errors: [...] }` (`type`
