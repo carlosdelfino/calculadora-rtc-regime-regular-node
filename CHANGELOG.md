@@ -24,6 +24,14 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Pacote 18 (0.16.0): port de `BpeXmlService` e modelos `bpe.normal` em
+  `XmlBpeService`, via Factory e `POST /calculadora/xml/generate?tipo=bpe`.
+  Fragmento `infBPe` com grupos opcionais, ordem JAXB, namespace, escape de
+  texto e redutor HALF_EVEN. Envelope Node `{ tipo, xml, nest_step }` em JSON
+  difere do XML bruto Java. Sem validação XSD, assinatura ou nota completa.
+  Exemplos editáveis de BPe simples, compra governamental e dois itens
+  inválidos na aba Operacional. Requisitos RTC-049/050, testes de unidade,
+  HTTP, adaptadores locais e E2E; manifests e lockfiles em 0.16.0.
 - Décimo sétimo pacote de migração: listagens de tipos de documento XML do
   `XMLController` Java — `GET /calculadora/xml/generate` (7 tipos geráveis) e
   `GET /calculadora/xml/validate` (8 validáveis, inclui nfse) via

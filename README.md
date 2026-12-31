@@ -22,7 +22,22 @@ do Brasil.
 
 `POST /calculadora/observabilidade/regime-geral` recebe o mesmo documento da apuração convencional, preserva sucessos de um lote misto e totaliza somente os itens calculados. Na aba **Regime geral**, use **Executar lote misto** para experimentar. Erros globais continuam interrompendo o lote. Contrato público, sem autenticação; implementação de homologação.
 
-Os pacotes 12/13 acrescentam acumulação estrutural VAL e códigos REG-001 a REG-006 com títulos do catálogo Java; o pacote 14 cobre os demais erros de negócio já implementados (REG-008 a REG-038 parcial e CAL-001/003/010) com ponteiros por campo (`campoDefault` do Java); o pacote 15 deriva `estadoItem` da categoria (REG/VAL→INCONSISTENCIA, CAL-007→NAO_IMPLEMENTADO, demais CAL→FALHA_TECNICA) e cobre REG-014, REG-022 e os fallbacks REG-023/024. O lote misto do frontend demonstra sucesso, classificação/CST inexistentes, NCM/NBS simultâneos, base de cálculo ausente, tributação regular indevida e violações VAL. Permanecem pendentes acumulação de múltiplos erros de negócio por item, códigos ainda não alcançados, geração/validação XML e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
+Os pacotes 12/13 acrescentam acumulação estrutural VAL e códigos REG-001 a REG-006 com títulos do catálogo Java; o pacote 14 cobre os demais erros de negócio já implementados (REG-008 a REG-038 parcial e CAL-001/003/010) com ponteiros por campo (`campoDefault` do Java); o pacote 15 deriva `estadoItem` da categoria (REG/VAL→INCONSISTENCIA, CAL-007→NAO_IMPLEMENTADO, demais CAL→FALHA_TECNICA) e cobre REG-014, REG-022 e os fallbacks REG-023/024. O lote misto do frontend demonstra sucesso, classificação/CST inexistentes, NCM/NBS simultâneos, base de cálculo ausente, tributação regular indevida e violações VAL. O fluxo de negócio retorna o primeiro erro por item, como o Java; a acumulação estrutural VAL é separada. Permanecem pendentes códigos ainda não alcançados, demais serializadores XML, validação XSD e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
+
+## Pacote 18 — fragmento tributário XML BPe (0.16.0)
+
+`POST /calculadora/xml/generate?tipo=bpe` porta `BpeXmlService` Java:
+recebe um ROC de um item e serializa `infBPe`, IBS/CBS e compra governamental
+opcional. No Node a resposta usa JSON `{ tipo, xml, nest_step }`, não XML
+bruto, para manter a orientação da API. Serviço independente de runtime,
+composto pela Factory; acesso público, sem autenticação e utilizável por
+humanos/agentes públicos.
+
+A aba **Operacional** oferece os cenários **BPe simples**, **BPe com compra
+governamental** e **BPe com dois itens (erro)**, com ROC editável e XML
+exibido como texto. Valores ilustrativos; não há recálculo, persistência,
+assinatura, nota completa ou validação XSD. Outros serializadores permanecem
+pendentes. Consulte os READMEs de backend/frontend e os requisitos RTC-049/050.
 
 ## O que é a Reforma Tributária do Consumo
 

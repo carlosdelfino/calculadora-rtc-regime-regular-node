@@ -54,9 +54,43 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 
 ### Pacote 17 — listagens de tipos de documento XML
 
-- **RTC-047:** como integrador, quero as listas de tipos de documento XML por operação do XMLController Java. Aceitação: `GET /calculadora/xml/generate` retorna os 7 tipos geráveis (nfe, nfce, cte, cte-simplificado, bpe, bpe-tm, nf3e) e `GET /calculadora/xml/validate` os 8 validáveis (inclui nfse), no formato TipoDocumentoDTO; POST de geração/validação XML retorna 405 documentando a pendência de porte. Evidência: `backend/test/servicos-operacionais.test.js` (RTC-047), `TiposXmlService` em `servicos-operacionais.js`.
+- **RTC-047:** como integrador, quero as listas de tipos de documento XML por operação do XMLController Java. Aceitação: `GET /calculadora/xml/generate` retorna os 7 tipos geráveis (nfe, nfce, cte, cte-simplificado, bpe, bpe-tm, nf3e) e `GET /calculadora/xml/validate` os 8 validáveis (inclui nfse), no formato TipoDocumentoDTO; no pacote 17, ambos os POSTs retornavam 405; a geração BPe foi disponibilizada no pacote 18 (RTC-049), e a validação continua pendente com 405. Evidência: `backend/test/servicos-operacionais.test.js` (RTC-047), `TiposXmlService` em `servicos-operacionais.js`.
 - **RTC-048:** a aba Operacional lista os tipos por operação (geração/validação) via cliente tipado `listarTiposXml`. Evidência: `frontend/e2e/calculadora.spec.ts` (RTC-048).
 - Evidências (Node 22): `backend: node --test` → 108/108; `frontend: npm test` → 14/14; build/typecheck aprovados; `npm run test:e2e` → 16/16.
+
+### Pacote 18 — serialização do fragmento tributário BPe (0.16.0)
+
+- **RTC-049:** como integrador, quero gerar o fragmento BPe normal a partir
+  de exatamente um item ROC. Aceitação: port de `BpeXmlService` e tipos
+  `bpe.normal`, namespace BPe, ordem JAXB, grupos IBS/CBS e compra
+  governamental opcionais; nenhum I/O no domínio, composição pela Factory.
+  `POST /calculadora/xml/generate?tipo=bpe` recebe JSON até 64 KiB e retorna
+  `{ tipo, xml, nest_step }` em JSON (diferença explícita do XML bruto Java).
+  Tipos omitidos/diferentes de `bpe` retornam 422 `XML_TYPE_NOT_SUPPORTED`;
+  ROC malformado retorna 422 `INVALID_ROC`, campos escalares até 128
+  caracteres XML 1.0, enums governamentais inteiros válidos, escape de texto
+  e tags fixas. Redutor de 0 a 100 com HALF_EVEN e 2–4 casas; strings fiscais
+  mantêm representação. GETs preservados, Allow correto, logs sem conteúdo.
+  Evidência: `backend/test/xml-bpe.test.js` e `backend/test/adapters.test.js`.
+- **RTC-050:** como usuário, quero editar o ROC e experimentar BPe simples,
+  compra governamental e dois itens inválidos. Aceitação: cliente
+  `gerarXmlBpe` tipado, mesma origem, XML como texto (sem HTML), exibição de
+  erro HTTP e de JSON inválido, sem persistência. Evidência:
+  `frontend/test/client.test.ts` e `frontend/e2e/calculadora.spec.ts`.
+- Limites: o serializador não recalcula tributos, não valida XSD, não assina
+  e não produz bilhete completo. Exige CST/cClassTrib na entrada, sem alegar
+  validação fiscal dos valores. Campos fora do modelo XML são ignorados.
+  Fonte consultada: `BpeXmlService.java`, classes JAXB `bpe.normal` e
+  `ArredondamentoUtils.formatarAliquota`. Sem execução diferencial contra
+  o runtime Java neste pacote. Outros serializadores e validação pendentes.
+- Cobertura: novo módulo sem baseline anterior; `xml-bpe.js` passou a ter
+  100% de linhas/ramos/funções nos testes do pacote. Não se infere delta de
+  cobertura global a partir de percentuais históricos com escopos distintos.
+- Evidências (Node 22.23.4): `backend: npm run test:coverage` e `npm run build`
+  aprovados, 113/113 testes; `frontend: npm test` com 15/15 e
+  `npm run test:e2e` com 17/17 (inclui TypeScript e build). Logs revisados:
+  `xml.generated` registra tipo/contagem e `request.failed` registra apenas
+  códigos/status. `git diff --check` nos três repositórios aprovado.
 
 ## Histórias e critérios de aceitação
 
