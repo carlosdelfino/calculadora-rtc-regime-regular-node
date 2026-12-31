@@ -24,6 +24,15 @@ do Brasil.
 
 Os pacotes 12/13 acrescentam acumulação estrutural VAL e códigos REG-001 a REG-006 com títulos do catálogo Java; o pacote 14 cobre os demais erros de negócio já implementados (REG-008 a REG-038 parcial e CAL-001/003/010) com ponteiros por campo (`campoDefault` do Java); o pacote 15 deriva `estadoItem` da categoria (REG/VAL→INCONSISTENCIA, CAL-007→NAO_IMPLEMENTADO, demais CAL→FALHA_TECNICA) e cobre REG-014, REG-022 e os fallbacks REG-023/024. O lote misto do frontend demonstra sucesso, classificação/CST inexistentes, NCM/NBS simultâneos, base de cálculo ausente, tributação regular indevida e violações VAL. O fluxo de negócio retorna o primeiro erro por item, como o Java; a acumulação estrutural VAL é separada. Permanecem pendentes códigos ainda não alcançados, demais serializadores XML, validação XSD e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
 
+## Pacote 20 — validação XML contra os XSD oficiais (0.18.0)
+
+`POST /calculadora/xml/validate?tipo=&subtipo=grupo|nota` valida NF-e, NFC-e,
+NFS-e, CT-e, CT-e Simplificado, BPe, BPe TM e NF3e contra os schemas do Java,
+compilados para JavaScript puro (parser sem DTD e validador XSD portáveis para
+edge). Todos os XMLs válidos de teste do Java passam; erros trazem linha,
+coluna e regra `cvc-*`. Com os pacotes 17–20, o `XMLController` Java está
+integralmente portado. Requisitos RTC-053/054.
+
 ## Pacote 19 — geração XML dos sete documentos (0.17.0)
 
 `POST /calculadora/xml/generate?tipo=` agora cobre NF-e, NFC-e, CT-e, CT-e

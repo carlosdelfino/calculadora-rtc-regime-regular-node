@@ -58,6 +58,26 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 - **RTC-048:** a aba Operacional lista os tipos por operação (geração/validação) via cliente tipado `listarTiposXml`. Evidência: `frontend/e2e/calculadora.spec.ts` (RTC-048).
 - Evidências (Node 22): `backend: node --test` → 108/108; `frontend: npm test` → 14/14; build/typecheck aprovados; `npm run test:e2e` → 16/16.
 
+### Pacote 20 — validação XML contra XSD (0.18.0)
+
+- **RTC-053:** como integrador, quero validar XML fiscal contra os XSD grupo ou
+  nota dos oito documentos. Aceitação: catálogos compilados dos XSD do Java por
+  `scripts/gerar-esquemas-xsd.mjs`; parser sem DTD/entidades externas; suporte a
+  sequence, choice, any, extensões, facetas, ID e unique; os 17 XMLs válidos do
+  Java e os 7 gerados pelo Node aceitos; mutações rejeitadas com regra `cvc-*`,
+  linha e coluna; 422 `XML_INVALIDO` no formato de mensagem do Java, 400 para
+  parâmetros, 415/413; logs só com tipo/subtipo/código. Evidência:
+  `backend/test/xml-validacao.test.js`.
+- **RTC-054:** como usuário, quero validar XML na aba Operacional e ver a regra
+  e a posição do erro. Evidência: `frontend/test/client.test.ts` e
+  `frontend/e2e/calculadora.spec.ts`.
+- Limites: textos de mensagem próprios (não Xerces); sem verificação de
+  assinatura ou regras de negócio da SEFAZ; facetas/construções XSD fora do
+  conjunto usado pelos leiautes (union, list, subtração de classes, blocos
+  Unicode) são recusadas na geração do catálogo.
+- Cobertura: `parser-xml.js` 100% linhas/95,8% ramos; `validador-xsd.js` 100%
+  linhas/92,2% ramos; `regex-xsd.js` 100%; `xml-validacao.js` 100% linhas.
+
 ### Pacote 19 — geração XML dos sete documentos (0.17.0)
 
 - **RTC-051:** como integrador, quero gerar o grupo tributário XML de NF-e,

@@ -24,6 +24,11 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Pacote 20 (0.18.0): validação XML contra os XSD grupo/nota dos oito
+  documentos (`XmlService.validarXml`) com parser XML seguro e validador XSD em
+  JavaScript puro, catálogos compilados por `scripts/gerar-esquemas-xsd.mjs`;
+  erros 422 `XML_INVALIDO` com linha, coluna e regra `cvc-*`; exemplos de
+  validação no frontend; RTC-053/054. Conclui o porte do `XMLController`.
 - Pacote 19 (0.17.0): geração XML dos sete documentos do `XmlService` Java
   (NF-e, NFC-e, CT-e, CT-e Simplificado, BPe, BPe TM, NF3e) em
   `XmlGeracaoService`, com árvores geradas das classes JAXB
