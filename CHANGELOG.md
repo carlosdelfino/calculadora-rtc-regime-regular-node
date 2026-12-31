@@ -24,6 +24,13 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Pacote 19 (0.17.0): geração XML dos sete documentos do `XmlService` Java
+  (NF-e, NFC-e, CT-e, CT-e Simplificado, BPe, BPe TM, NF3e) em
+  `XmlGeracaoService`, com árvores geradas das classes JAXB
+  (`scripts/gerar-esquemas-xml.mjs`) e saída idêntica aos XMLs de referência do
+  Java; formatação numérica dos serializers do ROC; `Accept: application/xml`
+  retorna XML bruto. Substitui `XmlBpeService` e adota o recuo JAXB. Exemplos por
+  documento no frontend; RTC-051/052.
 - Pacote 18 (0.16.0): port de `BpeXmlService` e modelos `bpe.normal` em
   `XmlBpeService`, via Factory e `POST /calculadora/xml/generate?tipo=bpe`.
   Fragmento `infBPe` com grupos opcionais, ordem JAXB, namespace, escape de
