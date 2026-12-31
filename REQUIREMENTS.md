@@ -58,6 +58,24 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 - **RTC-048:** a aba Operacional lista os tipos por operação (geração/validação) via cliente tipado `listarTiposXml`. Evidência: `frontend/e2e/calculadora.spec.ts` (RTC-048).
 - Evidências (Node 22): `backend: node --test` → 108/108; `frontend: npm test` → 14/14; build/typecheck aprovados; `npm run test:e2e` → 16/16.
 
+### Pacote 19 — geração XML dos sete documentos (0.17.0)
+
+- **RTC-051:** como integrador, quero gerar o grupo tributário XML de NF-e,
+  NFC-e, CT-e, CT-e Simplificado, BPe, BPe TM e NF3e a partir do ROC.
+  Aceitação: árvores geradas das classes JAXB por `scripts/gerar-esquemas-xml.mjs`;
+  para `entradas/xml/entrada.json` do Java, saída idêntica a `entradas/xml/*.xml`
+  (CRLF normalizado); cardinalidade, total, `ide`, atributos `nItem`/`nViagem`
+  e agrupamento NF3e/BPe TM como os serviços Java; números formatados pelos
+  serializers do ROC Java, textos preservados; JSON por padrão e XML bruto com
+  `Accept: application/xml`; 422 `XML_TYPE_NOT_SUPPORTED`/`INVALID_ROC` sem eco;
+  logs sem conteúdo. Evidência: `backend/test/xml-geracao.test.js`.
+- **RTC-052:** como usuário, quero escolher o documento e serializar o ROC na
+  aba Operacional. Evidência: `frontend/test/client.test.ts` e
+  `frontend/e2e/calculadora.spec.ts` (NF-e, NF3e, BPe TM, CT-e inválido).
+- Limites: não recalcula, não assina e não monta documento completo; exige
+  IBSCBS com CST/cClassTrib (guarda mais estrita que o Java).
+- Cobertura: `xml-geracao.js` 100% linhas, 97,39% ramos; `xml-esquemas.js` 100%.
+
 ### Pacote 18 — serialização do fragmento tributário BPe (0.16.0)
 
 - **RTC-049:** como integrador, quero gerar o fragmento BPe normal a partir

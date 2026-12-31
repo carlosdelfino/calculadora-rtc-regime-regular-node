@@ -24,6 +24,14 @@ do Brasil.
 
 Os pacotes 12/13 acrescentam acumulação estrutural VAL e códigos REG-001 a REG-006 com títulos do catálogo Java; o pacote 14 cobre os demais erros de negócio já implementados (REG-008 a REG-038 parcial e CAL-001/003/010) com ponteiros por campo (`campoDefault` do Java); o pacote 15 deriva `estadoItem` da categoria (REG/VAL→INCONSISTENCIA, CAL-007→NAO_IMPLEMENTADO, demais CAL→FALHA_TECNICA) e cobre REG-014, REG-022 e os fallbacks REG-023/024. O lote misto do frontend demonstra sucesso, classificação/CST inexistentes, NCM/NBS simultâneos, base de cálculo ausente, tributação regular indevida e violações VAL. O fluxo de negócio retorna o primeiro erro por item, como o Java; a acumulação estrutural VAL é separada. Permanecem pendentes códigos ainda não alcançados, demais serializadores XML, validação XSD e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
 
+## Pacote 19 — geração XML dos sete documentos (0.17.0)
+
+`POST /calculadora/xml/generate?tipo=` agora cobre NF-e, NFC-e, CT-e, CT-e
+Simplificado, BPe, BPe TM e NF3e, com árvores geradas das classes JAXB e saída
+idêntica aos XMLs de referência do Java. Aceita o ROC de `/calculadora/regime-geral`
+como está e, com `Accept: application/xml`, devolve o XML bruto. Exemplos por
+documento na aba **Operacional**. Requisitos RTC-051/052.
+
 ## Pacote 18 — fragmento tributário XML BPe (0.16.0)
 
 `POST /calculadora/xml/generate?tipo=bpe` porta `BpeXmlService` Java:
