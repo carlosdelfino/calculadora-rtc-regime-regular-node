@@ -24,6 +24,12 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Pacote 21 (0.19.0): paridade com a release 1.8.0 do Java — catálogos Flyway
+  V0078 (referência e redutor de 2027, IS a partir de 2027-03-01), nominais só a
+  partir de 2028, REG-014 desativado, IBSCBS sempre emitido, equivalência de entes
+  de compras governamentais e validação de `tpOperGov`; gabaritos Java (compras
+  governamentais e 262 itens) como testes diferenciais; exemplos do frontend
+  atualizados; RTC-055.
 - Pacote 20 (0.18.0): validação XML contra os XSD grupo/nota dos oito
   documentos (`XmlService.validarXml`) com parser XML seguro e validador XSD em
   JavaScript puro, catálogos compilados por `scripts/gerar-esquemas-xsd.mjs`;

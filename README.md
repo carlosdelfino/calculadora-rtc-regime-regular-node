@@ -24,6 +24,14 @@ do Brasil.
 
 Os pacotes 12/13 acrescentam acumulação estrutural VAL e códigos REG-001 a REG-006 com títulos do catálogo Java; o pacote 14 cobre os demais erros de negócio já implementados (REG-008 a REG-038 parcial e CAL-001/003/010) com ponteiros por campo (`campoDefault` do Java); o pacote 15 deriva `estadoItem` da categoria (REG/VAL→INCONSISTENCIA, CAL-007→NAO_IMPLEMENTADO, demais CAL→FALHA_TECNICA) e cobre REG-014, REG-022 e os fallbacks REG-023/024. O lote misto do frontend demonstra sucesso, classificação/CST inexistentes, NCM/NBS simultâneos, base de cálculo ausente, tributação regular indevida e violações VAL. O fluxo de negócio retorna o primeiro erro por item, como o Java; a acumulação estrutural VAL é separada. Permanecem pendentes códigos ainda não alcançados, demais serializadores XML, validação XSD e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
 
+## Pacote 21 — paridade com o Java 1.8.0 (0.19.0)
+
+Motor e catálogos sincronizados com a release 1.8.0 do Java: alíquotas de
+referência de 2027, nominais só a partir de 2028, redutor de compras
+governamentais, REG-014 desativado e equivalência de entes. Os gabaritos completos
+do Java (seis entes de compras governamentais e lote de 262 itens) viraram
+testes diferenciais e coincidem integralmente. Requisito RTC-055.
+
 ## Pacote 20 — validação XML contra os XSD oficiais (0.18.0)
 
 `POST /calculadora/xml/validate?tipo=&subtipo=grupo|nota` valida NF-e, NFC-e,

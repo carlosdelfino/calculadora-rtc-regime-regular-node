@@ -58,6 +58,21 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 - **RTC-048:** a aba Operacional lista os tipos por operação (geração/validação) via cliente tipado `listarTiposXml`. Evidência: `frontend/e2e/calculadora.spec.ts` (RTC-048).
 - Evidências (Node 22): `backend: node --test` → 108/108; `frontend: npm test` → 14/14; build/typecheck aprovados; `npm run test:e2e` → 16/16.
 
+### Pacote 21 — paridade com o Java 1.8.0 (0.19.0)
+
+- **RTC-055:** como integrador, quero que a apuração Node produza o mesmo ROC que
+  o Java 1.8.0. Aceitação: catálogos do Flyway V0078; nominais proibidas até 2027
+  e obrigatórias a partir de 2028; REG-014 desativado; IBSCBS sempre com CST e
+  cClassTrib; entes 3→Estado e 5/6→Município; redistribuição de compras
+  governamentais a partir de 2027-03-01; `tpOperGov` 1–5. Evidência:
+  `backend/test/calculo-paridade-java.test.js` — seis cenários de compras
+  governamentais (regime geral e observabilidade) e regressão de 262 itens
+  idênticos aos gabaritos Java, inclusive totais; cenários inválidos com 4xx.
+  Testes anteriores de 2027 atualizados para a regra nova, sem remoção de casos.
+- Limites: vetores desativados no Java (`Teste_totais_1`, `Teste_510002_1`,
+  `Teste_620001_1` — ajuste não implementado) continuam fora; a saída JSON do Node
+  mantém números onde o Java serializa textos formatados.
+
 ### Pacote 20 — validação XML contra XSD (0.18.0)
 
 - **RTC-053:** como integrador, quero validar XML fiscal contra os XSD grupo ou
