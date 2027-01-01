@@ -24,6 +24,10 @@ conforme definido em [GOVERNANCE.md](./GOVERNANCE.md).
 
 ### Adicionado
 
+- Pacote 22 (0.20.0): vetores de validação, tipos de DF-e, alíquotas nominais
+  por ano e indicadores do Java como testes diferenciais; DF-e não tratado e
+  ajuste não implementado passam a 422; catálogo aplica o `afterMigrate` do Java
+  (IS sem valor); frontend indica ad rem não definido em lei; RTC-056.
 - Pacote 21 (0.19.0): paridade com a release 1.8.0 do Java — catálogos Flyway
   V0078 (referência e redutor de 2027, IS a partir de 2027-03-01), nominais só a
   partir de 2028, REG-014 desativado, IBSCBS sempre emitido, equivalência de entes

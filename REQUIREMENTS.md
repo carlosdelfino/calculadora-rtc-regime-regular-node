@@ -58,6 +58,18 @@ A implementação é de homologação, não uma certificação fiscal nem migra�
 - **RTC-048:** a aba Operacional lista os tipos por operação (geração/validação) via cliente tipado `listarTiposXml`. Evidência: `frontend/e2e/calculadora.spec.ts` (RTC-048).
 - Evidências (Node 22): `backend: node --test` → 108/108; `frontend: npm test` → 14/14; build/typecheck aprovados; `npm run test:e2e` → 16/16.
 
+### Pacote 22 — validações, DF-e e IS sem valor (0.20.0)
+
+- **RTC-056:** como integrador, quero as mesmas rejeições e indicadores do Java
+  1.8.0. Aceitação: 19 vetores de `entradas/validacoes` com código ProblemType e
+  status HTTP do Java; tpDoc tratados com 200 e não tratados com 422 REG-038;
+  ajuste não implementado com 422 CAL-007/NAO_IMPLEMENTADO; cenários de alíquotas
+  nominais por ano; indicadores gRed/gDif; catálogo com o `afterMigrate` do Java
+  (valores do IS nulos). Evidência: `backend/test/calculo-validacoes-java.test.js`;
+  gabaritos do pacote 21 continuam sem divergências.
+- Limites: vetores `@Disabled` no Java (5, 9, 14, 16) e cenários de `tpdoc` que
+  chamam serviços internos (modo RIGIDO) não foram portados.
+
 ### Pacote 21 — paridade com o Java 1.8.0 (0.19.0)
 
 - **RTC-055:** como integrador, quero que a apuração Node produza o mesmo ROC que
