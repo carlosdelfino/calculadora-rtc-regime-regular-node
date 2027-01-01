@@ -24,6 +24,14 @@ do Brasil.
 
 Os pacotes 12/13 acrescentam acumulação estrutural VAL e códigos REG-001 a REG-006 com títulos do catálogo Java; o pacote 14 cobre os demais erros de negócio já implementados (REG-008 a REG-038 parcial e CAL-001/003/010) com ponteiros por campo (`campoDefault` do Java); o pacote 15 deriva `estadoItem` da categoria (REG/VAL→INCONSISTENCIA, CAL-007→NAO_IMPLEMENTADO, demais CAL→FALHA_TECNICA) e cobre REG-014, REG-022 e os fallbacks REG-023/024. O lote misto do frontend demonstra sucesso, classificação/CST inexistentes, NCM/NBS simultâneos, base de cálculo ausente, tributação regular indevida e violações VAL. O fluxo de negócio retorna o primeiro erro por item, como o Java; a acumulação estrutural VAL é separada. Permanecem pendentes códigos ainda não alcançados, demais serializadores XML, validação XSD e validação nativa nos provedores. Consulte o [balanço da migração](docs/_posts/2026-12-09-observabilidade-e-situacao-da-migracao.md).
 
+## Pacote 22 — validações do Java como testes diferenciais (0.20.0)
+
+Os vetores de validação, tipos de DF-e e indicadores do Java 1.8.0 viraram
+testes permanentes. Correções: DF-e não tratado e classificação não implementada
+retornam 422 como no Java; o catálogo passa a aplicar o `afterMigrate` do Java,
+que deixa as alíquotas do Imposto Seletivo sem valor (exigindo alíquota nominal
+a partir de 2028). Requisito RTC-056.
+
 ## Pacote 21 — paridade com o Java 1.8.0 (0.19.0)
 
 Motor e catálogos sincronizados com a release 1.8.0 do Java: alíquotas de
